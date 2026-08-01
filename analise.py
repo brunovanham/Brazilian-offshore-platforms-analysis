@@ -51,7 +51,7 @@ for _, r in df.iterrows():
     plt.annotate(r.empresa, (r.pc1, r.pc2), fontsize=9, xytext=(6,4), textcoords="offset points")
 v = pca.explained_variance_ratio_
 plt.xlabel(f"PC1 ({v[0]:.0%})"); plt.ylabel(f"PC2 ({v[1]:.0%})")
-plt.title(f"Top 15 subsea — {K} grupos estratégicos (bolha = receita subsea est.)")
+plt.title(f"Top 15 subsea: {K} grupos estratégicos (bolha = receita subsea est.)")
 plt.legend(); plt.grid(alpha=.3)
 plt.savefig("images/02_clusters_pca.png", dpi=150, bbox_inches="tight"); plt.close()
 

@@ -1,6 +1,6 @@
 # 🌊 Clusterização das Top 15 do Mercado Subsea
 
-Análise de data science que fiz para responder uma pergunta simples que ninguém responde direito:
+Análise de data science que fiz para responder uma pergunta simples:
 **quem compete com quem, de verdade, no mercado subsea?**
 
 Então montei uma matriz de
@@ -19,24 +19,24 @@ características das 15 maiores e deixei o algoritmo revelar os grupos estratég
 | 4 | ⚓ Frota sem escala subsea | McDermott |
 | 5 | 🔌 Especialistas em cabos | Prysmian, Nexans |
 
-**O achado que mais gosto:** a análise quantifica por que a fusão **Subsea7 + Saipem (Saipem7,
-prevista para fechar no 2º semestre de 2026)** faz sentido industrial — são os perfis mais
+A análise quantifica por que a fusão **Subsea7 + Saipem (Saipem7,
+prevista para fechar no 2º semestre de 2026)** faz sentido industrial: são os perfis mais
 próximos do setor em qualquer métrica que eu use. O dendrograma mostra isso visualmente:
 
 ![Dendrograma](images/03_dendrograma_ward.png)
 
-## Testes de robustez (a parte que separa análise de achismo)
+## Testes de robustez
 
 Antes de publicar, eu mesmo ataquei o estudo de três formas:
 
-1. **Leave-one-feature-out** — removi uma variável por vez e comparei os grupos com
+1. **Leave-one-feature-out**: removi uma variável por vez e comparei os grupos com
    Adjusted Rand Index: **ARI médio de 0,73** (mínimo 0,44 removendo `sps`).
    A estrutura não depende de uma feature só.
-2. **Monte Carlo nas estimativas** — perturbei minhas estimativas (`pct_subsea`, `frota`)
+2. **Monte Carlo nas estimativas**: perturbei minhas estimativas (`pct_subsea`, `frota`)
    em ±20% por 300 rodadas: **estabilidade média de 90,1%**. Mais estáveis: TechnipFMC,
    Oceaneering, Helix, DOF, Subsea7. Fronteiriças (declaro como tal): McDermott,
    Aker Solutions, SLB.
-3. **Distância de Gower** — refiz a clusterização hierárquica com a métrica correta para
+3. **Distância de Gower**: refiz a clusterização hierárquica com a métrica correta para
    dados mistos (contínuos + binários), implementada na mão. Os grupos principais se mantêm:
 
 ![Gower](images/04_dendrograma_gower.png)
@@ -46,9 +46,11 @@ Antes de publicar, eu mesmo ataquei o estudo de três formas:
 ```
 ├── analise.py                      # pipeline completo (roda em ~10s)
 ├── top15_subsea_clusters.ipynb     # versão notebook (Colab-ready)
+├── index.html                      # página do estudo
 ├── data/
 │   └── top15_subsea_clusters.csv   # matriz + clusters + estabilidade
-├── images/                         # todos os gráficos em 150 dpi
+├── images/                         # gráficos em 150 dpi (README e página)
+├── docs/                           # material complementar (PDF)
 └── requirements.txt
 ```
 
@@ -61,14 +63,14 @@ python analise.py
 
 ## Fontes e ressalvas (transparência total)
 
-- **Receitas**: relatórios anuais 2025, arredondadas — receita do **grupo**, não só subsea
+- **Receitas**: relatórios anuais 2025, arredondadas. Receita do **grupo**, não só subsea
 - **% subsea, frota, flags de escopo**: minhas estimativas a partir de Mordor Intelligence,
-  Spherical Insights (jun–jul/2026) e páginas das empresas. A base é editável — se você
+  Spherical Insights (jun-jul/2026) e páginas das empresas. A base é editável. Se você
   tem números melhores, abre um PR 😉
 - Fato de contexto: as top 5 (TechnipFMC, Subsea7, Aker Solutions, Baker Hughes, SLB OneSubsea)
   concentram **58% do valor de EPCI global** (Mordor Intelligence, 2025)
 - Análise **exploratória e descritiva**: clusterização é sensível às features escolhidas.
-  Trocar a lista `features` muda os grupos — isso não é bug, é a parte divertida.
+  Trocar a lista `features` muda os grupos; isso é esperado, não um bug.
 
 ## Stack
 
