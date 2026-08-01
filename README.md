@@ -1,77 +1,79 @@
-# 🌊 Clusterização das Top 15 do Mercado Subsea
+# 🌊 Clustering the Top 15 of the Subsea Market
 
-Análise de data science que fiz para responder uma pergunta simples:
-**quem compete com quem, de verdade, no mercado subsea?**
+A data science analysis I built to answer one simple question:
+**who actually competes with whom in the subsea market?**
 
-Então montei uma matriz de
-características das 15 maiores e deixei o algoritmo revelar os grupos estratégicos.
+I put together a matrix of features for the 15 largest players and let the
+algorithm reveal the strategic groups.
 
 ![Clusters](images/02_clusters_pca.png)
 
-## Resultados (k=6, escolhido por silhueta)
+## Results (k=6, chosen by silhouette)
 
-| Cluster | Grupo estratégico | Empresas |
+| Cluster | Strategic group | Companies |
 |---|---|---|
-| 0 | 🏭 Integrado full-scope | TechnipFMC |
-| 1 | 🧰 Equipamentos / diversificados | SLB (OneSubsea), Baker Hughes, Aker Solutions, NOV, Halliburton, Innovex |
-| 2 | 🚢 Donos de frota (instalação SURF) | **Subsea7, Saipem**, DOF Group |
-| 3 | 🎯 Serviços e intervenção | Oceaneering, Helix Energy |
-| 4 | ⚓ Frota sem escala subsea | McDermott |
-| 5 | 🔌 Especialistas em cabos | Prysmian, Nexans |
+| 0 | 🏭 Full-scope integrated | TechnipFMC |
+| 1 | 🧰 Equipment / diversified | SLB (OneSubsea), Baker Hughes, Aker Solutions, NOV, Halliburton, Innovex |
+| 2 | 🚢 Fleet owners (SURF installation) | **Subsea7, Saipem**, DOF Group |
+| 3 | 🎯 Services and intervention | Oceaneering, Helix Energy |
+| 4 | ⚓ Fleet without subsea scale | McDermott |
+| 5 | 🔌 Cable specialists | Prysmian, Nexans |
 
-A análise quantifica por que a fusão **Subsea7 + Saipem (Saipem7,
-prevista para fechar no 2º semestre de 2026)** faz sentido industrial: são os perfis mais
-próximos do setor em qualquer métrica que eu use. O dendrograma mostra isso visualmente:
+The analysis quantifies why the **Subsea7 + Saipem (Saipem7, expected to close in the
+second half of 2026)** merger makes industrial sense: they are the two closest profiles
+in the sector under any metric I use. The dendrogram shows it visually:
 
-![Dendrograma](images/03_dendrograma_ward.png)
+![Dendrogram](images/03_dendrogram_ward.png)
 
-## Testes de robustez
+## Robustness tests
 
-Antes de publicar, eu mesmo ataquei o estudo de três formas:
+Before publishing, I attacked the study three ways:
 
-1. **Leave-one-feature-out**: removi uma variável por vez e comparei os grupos com
-   Adjusted Rand Index: **ARI médio de 0,73** (mínimo 0,44 removendo `sps`).
-   A estrutura não depende de uma feature só.
-2. **Monte Carlo nas estimativas**: perturbei minhas estimativas (`pct_subsea`, `frota`)
-   em ±20% por 300 rodadas: **estabilidade média de 90,1%**. Mais estáveis: TechnipFMC,
-   Oceaneering, Helix, DOF, Subsea7. Fronteiriças (declaro como tal): McDermott,
-   Aker Solutions, SLB.
-3. **Distância de Gower**: refiz a clusterização hierárquica com a métrica correta para
-   dados mistos (contínuos + binários), implementada na mão. Os grupos principais se mantêm:
+1. **Leave-one-feature-out**: I dropped one variable at a time and compared the groups
+   with the Adjusted Rand Index: **mean ARI of 0.73** (minimum 0.44 dropping `sps`).
+   The structure does not depend on a single feature.
+2. **Monte Carlo on the estimates**: I perturbed my estimates (`pct_subsea`, `fleet`)
+   by ±20% over 300 runs: **mean stability of 90.8%**. Every company stays in its group
+   in at least 73% of runs (the least stable is McDermott, all above the 70% threshold).
+   Most stable: TechnipFMC, Oceaneering, Helix, Subsea7, DOF.
+3. **Gower distance**: I re-ran the hierarchical clustering with the correct metric for
+   mixed data (continuous + binary), implemented by hand. The main groups hold:
 
-![Gower](images/04_dendrograma_gower.png)
+![Gower](images/04_dendrogram_gower.png)
 
-## Estrutura do repo
+## Repo structure
 
 ```
-├── analise.py                      # pipeline completo (roda em ~10s)
-├── top15_subsea_clusters.ipynb     # versão notebook (Colab-ready)
-├── index.html                      # página do estudo
+├── analysis.py                     # full pipeline (runs in ~10s)
+├── top15_subsea_clusters.ipynb     # notebook version (Colab-ready)
+├── index.html                      # study page
 ├── data/
-│   └── top15_subsea_clusters.csv   # matriz + clusters + estabilidade
-├── images/                         # gráficos em 150 dpi (README e página)
-├── docs/                           # material complementar (PDF)
+│   └── top15_subsea_clusters.csv   # matrix + clusters + stability
+├── images/                         # charts at 150 dpi (README and page)
+├── docs/                           # supporting material (PDF)
 └── requirements.txt
 ```
 
-## Como rodar
+## How to run
 
 ```bash
 pip install -r requirements.txt
-python analise.py
+python analysis.py
 ```
 
-## Fontes e ressalvas (transparência total)
+Everything is seeded, so the numbers above reproduce exactly.
 
-- **Receitas**: relatórios anuais 2025, arredondadas. Receita do **grupo**, não só subsea
-- **% subsea, frota, flags de escopo**: minhas estimativas a partir de Mordor Intelligence,
-  Spherical Insights (jun-jul/2026) e páginas das empresas. A base é editável. Se você
-  tem números melhores, abre um PR 😉
-- Fato de contexto: as top 5 (TechnipFMC, Subsea7, Aker Solutions, Baker Hughes, SLB OneSubsea)
-  concentram **58% do valor de EPCI global** (Mordor Intelligence, 2025)
-- Análise **exploratória e descritiva**: clusterização é sensível às features escolhidas.
-  Trocar a lista `features` muda os grupos; isso é esperado, não um bug.
+## Sources and caveats
+
+- **Revenue**: 2025 annual reports, rounded. Group revenue, not subsea only.
+- **% subsea, fleet, scope flags**: my estimates based on Mordor Intelligence,
+  Spherical Insights (Jun-Jul 2026) and the companies' pages. The base is editable, so
+  if you have better numbers, open a PR 😉
+- Context fact: the top 5 (TechnipFMC, Subsea7, Aker Solutions, Baker Hughes, SLB
+  OneSubsea) hold **58% of global EPCI value** (Mordor Intelligence, 2025).
+- **Exploratory and descriptive** analysis: clustering is sensitive to the chosen
+  features. Changing the `features` list changes the groups; that is expected, not a bug.
 
 ## Stack
 
-Python · pandas · scikit-learn (K-Means, PCA, silhueta, ARI) · scipy (Ward, Gower manual) · matplotlib
+Python · pandas · scikit-learn (K-Means, PCA, silhouette, ARI) · scipy (Ward, manual Gower) · matplotlib
