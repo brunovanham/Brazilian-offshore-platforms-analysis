@@ -3,8 +3,7 @@
 Análise de data science que fiz para responder uma pergunta simples que ninguém responde direito:
 **quem compete com quem, de verdade, no mercado subsea?**
 
-Todo mundo trata "mercado subsea" como bloco único. Não é. Tem empresa de navio, empresa de
-árvore de natal molhada, empresa de cabo e gigante diversificado. Então montei uma matriz de
+Então montei uma matriz de
 características das 15 maiores e deixei o algoritmo revelar os grupos estratégicos.
 
 ![Clusters](images/02_clusters_pca.png)
