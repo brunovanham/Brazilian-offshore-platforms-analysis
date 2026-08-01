@@ -58,11 +58,19 @@ plt.title(f"Top 15 subsea: {K} strategic groups (bubble = est. subsea revenue)")
 plt.legend(); plt.grid(alpha=.3)
 plt.savefig("images/02_clusters_pca.png", dpi=150, bbox_inches="tight"); plt.close()
 
-# ward dendrogram
+# ward dendrogram (colored by cluster, annotated)
 Z = linkage(X, method="ward")
-plt.figure(figsize=(12,5))
-dendrogram(Z, labels=df.company.values, leaf_rotation=75, leaf_font_size=10)
-plt.title("Who competes with whom (Ward)"); plt.ylabel("distance")
+plt.figure(figsize=(12,5.5))
+dn = dendrogram(Z, labels=df.company.values, leaf_rotation=75, leaf_font_size=10,
+                color_threshold=0.55*Z[:,2].max())
+plt.title("Who really competes with whom: the subsea family tree", fontweight="bold")
+plt.ylabel("Ward distance (the lower they join, the more alike)")
+pos = {name: 5+i*10 for i, name in enumerate(dn["ivl"])}
+xmid = (pos["Saipem"]+pos["Subsea7"])/2
+plt.annotate("Subsea7 + Saipem: the Saipem7 merger, in numbers",
+             xy=(xmid, 0.4), xytext=(xmid, Z[:,2].max()*0.5),
+             ha="center", fontsize=9, color="#1a5c7a",
+             arrowprops=dict(arrowstyle="->", color="#1a5c7a"))
 plt.tight_layout(); plt.savefig("images/03_dendrogram_ward.png", dpi=150, bbox_inches="tight"); plt.close()
 
 # leave-one-feature-out
