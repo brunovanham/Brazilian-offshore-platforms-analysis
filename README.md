@@ -46,9 +46,11 @@ Antes de publicar, eu mesmo ataquei o estudo de três formas:
 ```
 ├── analise.py                      # pipeline completo (roda em ~10s)
 ├── top15_subsea_clusters.ipynb     # versão notebook (Colab-ready)
+├── index.html                      # página do estudo
 ├── data/
 │   └── top15_subsea_clusters.csv   # matriz + clusters + estabilidade
-├── images/                         # todos os gráficos em 150 dpi
+├── images/                         # gráficos em 150 dpi (README e página)
+├── docs/                           # material complementar (PDF)
 └── requirements.txt
 ```
 
