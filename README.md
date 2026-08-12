@@ -19,6 +19,9 @@ The project combines data cleaning, exploratory analysis, visualization, statist
 testing, geospatial analysis, feature engineering, exploratory indices, sensitivity
 analysis, principal component analysis and clustering.
 
+**➜ [Open the interactive dashboard](https://brunovanham.github.io/Brazilian-offshore-platforms-analysis/)**
+— every chart cross-filtered by basin and platform type, with the full 79-row record.
+
 ![Water depth against start-up year](outputs/figures/03_depth_vs_startup_year.png)
 
 ## What the data says
@@ -94,6 +97,7 @@ transformation happens in `01_data_cleaning.ipynb` and writes to
 ```
 .
 ├── README.md
+├── index.html            # interactive dashboard, published with GitHub Pages
 ├── requirements.txt
 ├── .gitignore
 ├── LICENSE
