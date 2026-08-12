@@ -1,0 +1,949 @@
+<title>Brazilian Offshore Fleet</title>
+<style>
+/* ---------- tokens: light is the base, both dark scopes redefine only tokens ---------- */
+:root {
+  color-scheme: light;
+  --ground:        #e7edef;
+  --surface:       #f7fafa;
+  --surface-sunk:  #dfe8eb;
+  --line:          #c9d7db;
+  --line-soft:     #dbe5e8;
+  --ink:           #08191f;
+  --ink-2:         #3d565f;
+  --ink-3:         #6a838c;
+
+  --sea-1: #dceaf3;
+  --sea-2: #b3d1e5;
+  --sea-3: #7fadd0;
+  --sea-4: #4a7fae;
+  --sea-5: #23516f;
+
+  --fpso:  #2a78d6;
+  --fixed: #eb6834;
+  --semi:  #1baf7a;
+  --tlp:   #4a3aa7;
+
+  --signal: #c25a00;
+  --grid:   #ccd9dd;
+  --shadow: 0 1px 2px rgba(8,25,31,.06), 0 8px 24px -16px rgba(8,25,31,.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground:        #05141a;
+    --surface:       #0b2029;
+    --surface-sunk:  #071a21;
+    --line:          #1c3d4a;
+    --line-soft:     #133039;
+    --ink:           #e6f0f3;
+    --ink-2:         #a7c0c9;
+    --ink-3:         #74919c;
+
+    --sea-1: #17323f;
+    --sea-2: #1d4459;
+    --sea-3: #275b78;
+    --sea-4: #327398;
+    --sea-5: #4a92ba;
+
+    --fpso:  #3987e5;
+    --fixed: #f07a4c;
+    --semi:  #23c48a;
+    --tlp:   #9085e9;
+
+    --signal: #ffa33d;
+    --grid:   #17394a;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground:        #05141a;
+  --surface:       #0b2029;
+  --surface-sunk:  #071a21;
+  --line:          #1c3d4a;
+  --line-soft:     #133039;
+  --ink:           #e6f0f3;
+  --ink-2:         #a7c0c9;
+  --ink-3:         #74919c;
+
+  --sea-1: #17323f;
+  --sea-2: #1d4459;
+  --sea-3: #275b78;
+  --sea-4: #327398;
+  --sea-5: #4a92ba;
+
+  --fpso:  #3987e5;
+  --fixed: #f07a4c;
+  --semi:  #23c48a;
+  --tlp:   #9085e9;
+
+  --signal: #ffa33d;
+  --grid:   #17394a;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.9);
+}
+
+/* ---------- type ---------- */
+:root {
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.022em; font-weight: 660; }
+h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.06; }
+h2 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.2; }
+h3 { font-size: 1rem; }
+p  { margin: 0; }
+a  { color: inherit; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- shell ---------- */
+.wrap { width: min(1220px, 100% - 2.5rem); margin-inline: auto; }
+
+header.masthead {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding: 2.4rem 0 1.6rem;
+}
+.masthead-grid { display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; }
+@media (max-width: 780px) { .masthead-grid { grid-template-columns: 1fr; } }
+.lede { color: var(--ink-2); max-width: 62ch; margin-top: .85rem; }
+.source-note { margin-top: .9rem; font-size: 12.5px; color: var(--ink-3); }
+
+/* sticky filter bar */
+.controls {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid var(--line);
+}
+.controls-inner { display: flex; flex-wrap: wrap; gap: 1.1rem 2rem; align-items: center; padding: .7rem 0; }
+.filter-group { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.filter-group > .eyebrow { margin-right: .15rem; }
+
+.chip {
+  font: inherit; font-size: 13px;
+  padding: .26rem .68rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: .42rem;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.chip:hover { border-color: var(--ink-3); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip:focus-visible, .th:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.chip[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px var(--surface); }
+
+.reset {
+  margin-left: auto; font: inherit; font-size: 12.5px; color: var(--ink-3);
+  background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.reset:hover { color: var(--ink); }
+.count-live { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+
+/* ---------- stat strip ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); margin-top: 1.9rem; }
+.stat { background: var(--surface); padding: .95rem 1.05rem; }
+.stat .v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 1.55rem; line-height: 1.1; letter-spacing: -0.02em; }
+.stat .k { font-size: 12px; color: var(--ink-3); margin-top: .3rem; }
+
+/* ---------- sections & panels ---------- */
+main { padding-bottom: 5rem; }
+section.band { padding: 3.2rem 0 0; }
+.section-head { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.3rem; max-width: 70ch; }
+.section-head p { color: var(--ink-2); font-size: 14.5px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  padding: 1.15rem 1.25rem 1rem;
+  box-shadow: var(--shadow);
+}
+.panel h3 { margin-bottom: .15rem; }
+.panel .sub { font-size: 12.5px; color: var(--ink-3); margin-bottom: .7rem; }
+.grid-2 { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+
+figure { margin: 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-note { font-size: 12px; color: var(--ink-3); margin-top: .6rem; }
+
+/* svg text */
+.ax { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+.ax-title { font-family: var(--sans); font-size: 11.5px; fill: var(--ink-2); }
+.mark { transition: opacity .12s; }
+.mark.dim { opacity: .12; }
+.mark:hover { stroke: var(--signal); stroke-width: 2.5; }
+.bar-label { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-2); }
+.cat-label { font-size: 11.5px; fill: var(--ink-2); }
+
+.legend { display: flex; flex-wrap: wrap; gap: .35rem .95rem; margin-bottom: .55rem; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: .38rem; }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* tooltip */
+#tip {
+  position: fixed; z-index: 90; pointer-events: none; opacity: 0;
+  transform: translate(-50%, -115%);
+  background: var(--ink); color: var(--ground);
+  border-radius: 3px; padding: .5rem .65rem;
+  font-size: 12px; line-height: 1.42; max-width: 260px;
+  box-shadow: 0 8px 26px -12px rgba(0,0,0,.7);
+  transition: opacity .1s;
+}
+#tip b { display: block; font-size: 12.5px; margin-bottom: .2rem; }
+#tip .r { display: flex; justify-content: space-between; gap: 1.1rem; }
+#tip .r span:last-child { font-family: var(--mono); }
+
+/* ---------- findings ---------- */
+.findings { display: grid; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); }
+.finding { background: var(--surface); padding: 1.05rem 1.2rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.2rem; align-items: baseline; }
+@media (max-width: 700px) { .finding { grid-template-columns: 1fr; gap: .35rem; } }
+.finding q { font-weight: 560; font-style: normal; quotes: none; }
+.finding p { color: var(--ink-2); font-size: 14px; }
+.finding .stat-inline { font-family: var(--mono); color: var(--ink); }
+
+/* ---------- table ---------- */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line-soft); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: .48rem .7rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line-soft); }
+thead th { position: sticky; top: 0; background: var(--surface-sunk); z-index: 2; }
+.th { all: unset; cursor: pointer; font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+.th:hover { color: var(--ink); }
+.th[data-dir]::after { content: " ▲"; font-size: 9px; }
+.th[data-dir="desc"]::after { content: " ▼"; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+tbody tr:hover { background: var(--surface-sunk); }
+.pill { display: inline-flex; align-items: center; gap: .35rem; font-size: 12px; }
+.na { color: var(--ink-3); }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding: 1.8rem 0 3rem; color: var(--ink-3); font-size: 13px; }
+footer strong { color: var(--ink-2); font-weight: 560; }
+.caveats { margin: .8rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-grid">
+      <div>
+        <p class="eyebrow">Operating installations &middot; open data</p>
+        <h1>Brazilian Offshore Fleet</h1>
+        <p class="lede">Seventy-nine offshore production installations operating in Brazil, from a 1966
+        semi-submersible in 120&nbsp;m of water to a 2026 FPSO in the Santos pre-salt. Filter the fleet and
+        every chart, statistic and row below follows.</p>
+      </div>
+      <div>
+        <p class="source-note">Source: open dataset of offshore production installations
+        (<span class="num">79</span> units &middot; <span class="num">13</span> operators &middot;
+        <span class="num">5</span> basins &middot; start-up years <span class="num">1966&ndash;2026</span>).
+        Production capacity is <em>installed</em> capacity, not actual production, and is not reported for
+        every unit. Nothing on this page is imputed.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap controls-inner">
+    <div class="filter-group" id="filter-basin"><span class="eyebrow">Basin</span></div>
+    <div class="filter-group" id="filter-type"><span class="eyebrow">Type</span></div>
+    <span class="count-live" id="count-live"></span>
+    <button class="reset" id="reset" type="button">Clear filters</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">01 &middot; The long descent</p>
+        <h2>Every unit at its operating depth, by the year it started</h2>
+        <p>The vertical axis is the sea. Until the late 1990s the fleet sat on the shelf; from 2005 it moved
+        down the slope, and the units entering service after 2015 mostly operate below 1900&nbsp;m. The
+        spread matters as much as the trend: the newest cohort still contains Campos units in under
+        1000&nbsp;m.</p>
+      </div>
+      <div class="panel">
+        <div class="legend" id="legend-group"></div>
+        <figure><div id="chart-hero"></div></figure>
+        <p class="chart-note">Marker area is oil production capacity; units that report no capacity are drawn
+        at the minimum size. Depth bands are drawn every 500&nbsp;m.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">02 &middot; Cohorts</p>
+        <h2>What entered operation, and how deep</h2>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Median depth of each start-up cohort</h3>
+          <p class="sub">Five-year windows &middot; metres</p>
+          <figure><div id="chart-cohort"></div></figure>
+        </div>
+        <div class="panel">
+          <h3>Installations entering operation, by type</h3>
+          <p class="sub">Five-year windows &middot; count</p>
+          <figure><div id="chart-evolution"></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">03 &middot; Geography</p>
+        <h2>Where the fleet sits</h2>
+        <p>Seventy-three of the seventy-nine installations are in the Campos and Santos basins, in a band a
+        few hundred kilometres long off Rio de Janeiro and São Paulo. Depth increases going offshore and
+        going south.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Platform map</h3>
+          <p class="sub">Colour is water depth, light to dark &middot; hover any unit</p>
+          <figure><div id="chart-map"></div></figure>
+        </div>
+        <div class="panel">
+          <h3>Basins</h3>
+          <p class="sub">Installations and median water depth</p>
+          <figure><div id="chart-basins"></div></figure>
+          <p class="chart-note">Camamu, Potiguar and Espírito Santo carry one to three units each, so any
+          statistic for them describes those few units and nothing more.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">04 &middot; Operators</p>
+        <h2>Operating many units and holding much capacity are different things</h2>
+        <p>The two measures are shown as separate charts on their own scales. Perenco operates six
+        installations and reports capacity for one; PRIO Forte operates two and reports the second highest
+        installed capacity outside Petrobras.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Installations operated</h3>
+          <p class="sub">Count</p>
+          <figure><div id="chart-op-count"></div></figure>
+        </div>
+        <div class="panel">
+          <h3>Installed oil capacity</h3>
+          <p class="sub">Sum of reported capacity &middot; bbl/d</p>
+          <figure><div id="chart-op-cap"></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">05 &middot; Capacity</p>
+        <h2>Bigger units, up to a point</h2>
+        <p>Depth and oil capacity are positively related, and the relationship flattens above roughly
+        1500&nbsp;m: a straight-line fit explains 32% of the variation. The deepest units are not the
+        largest ones.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Highest installed oil capacity</h3>
+          <p class="sub">Top 12 of the units that report a capacity &middot; bbl/d</p>
+          <figure><div id="chart-topoil"></div></figure>
+        </div>
+        <div class="panel">
+          <h3>Oil capacity against water depth</h3>
+          <p class="sub">Units reporting both values</p>
+          <figure><div id="chart-depthcap"></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">06 &middot; Exploratory metrics</p>
+        <h2>Two indices built for this analysis</h2>
+        <p>The <strong>Offshore Intensity Index</strong> combines water depth (50%) with oil and gas capacity
+        (25% each), all as percentile ranks. The <strong>Production Scale Index</strong> averages the two
+        capacity percentiles. Neither is an industry metric, and both are positions relative to the other
+        units in this dataset — not measures of what a platform actually produces.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Offshore Intensity Index</h3>
+          <p class="sub">Exploratory metric &middot; 0&ndash;100 relative to this dataset</p>
+          <figure><div id="chart-oii"></div></figure>
+        </div>
+        <div class="panel">
+          <h3>Statistical groups</h3>
+          <p class="sub">K-Means, k=4, on depth, start-up year and both capacities</p>
+          <div class="legend" id="legend-cluster"></div>
+          <figure><div id="chart-cluster"></div></figure>
+          <p class="chart-note">The clustering describes a gradient, not four separate populations: the
+          mid-generation group has a mean silhouette of 0.15. One "cluster" is a single gas platform.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">07 &middot; What the data supports</p>
+        <h2>Findings, with the numbers behind them</h2>
+        <p>These are computed on the full dataset and do not respond to the filters above.</p>
+      </div>
+      <div class="findings">
+        <div class="finding">
+          <q>Newer platforms operate in deeper water</q>
+          <p>The strongest relationship in the dataset, and the two coefficients agree:
+          <span class="stat-inline">Pearson 0.69</span>, <span class="stat-inline">Spearman 0.67</span>
+          (n&nbsp;=&nbsp;78). Median depth of the units entering operation went from about 120&nbsp;m in the
+          1980s to about 2000&nbsp;m after 2015.</p>
+        </div>
+        <div class="finding">
+          <q>Deeper does not mean proportionally larger</q>
+          <p>Depth and oil capacity: <span class="stat-inline">Pearson 0.57</span>,
+          <span class="stat-inline">Spearman 0.36</span> (n&nbsp;=&nbsp;62). A least-squares fit explains
+          <span class="stat-inline">32%</span> of the variation, and the capacities flatten into a band
+          around 150&ndash;180&nbsp;kbbl/d above 1500&nbsp;m.</p>
+        </div>
+        <div class="finding">
+          <q>Santos is deeper and newer than Campos — but not bigger</q>
+          <p>Median depth <span class="stat-inline">2070&nbsp;m</span> against
+          <span class="stat-inline">670&nbsp;m</span> and median start-up
+          <span class="stat-inline">2018</span> against <span class="stat-inline">2008</span>, both
+          p&nbsp;&lt;&nbsp;0.001 (Mann-Whitney). The oil capacity difference is
+          <strong>not</strong> significant (p&nbsp;=&nbsp;0.14). Gas capacity is higher in Santos
+          (p&nbsp;&lt;&nbsp;0.001).</p>
+        </div>
+        <div class="finding">
+          <q>Every gas-capacity correlation is decided by one platform</q>
+          <p>Mexilhão is a shallow-water gas platform reporting
+          <span class="stat-inline">150,000</span> thousand m³/d. Excluding it turns the depth/gas Pearson
+          coefficient from <span class="stat-inline">&minus;0.11</span> into
+          <span class="stat-inline">+0.61</span>, while Spearman barely moves. It stays in the dataset and is
+          named wherever it drives a result.</p>
+        </div>
+        <div class="finding">
+          <q>The infrastructure is concentrated</q>
+          <p>One operator holds <span class="stat-inline">66%</span> of the installations and
+          <span class="stat-inline">84%</span> of the installed oil capacity
+          (HHI <span class="stat-inline">7119</span> on capacity, <span class="stat-inline">4478</span> on
+          unit count).</p>
+        </div>
+        <div class="finding">
+          <q>FPSOs sit far deeper than fixed platforms — and no larger than semi-submersibles</q>
+          <p>Median depth <span class="stat-inline">1930&nbsp;m</span> against
+          <span class="stat-inline">87&nbsp;m</span> (p&nbsp;&lt;&nbsp;0.001). On oil capacity, FPSOs and
+          semi-submersibles are indistinguishable: <span class="stat-inline">150,955</span> against
+          <span class="stat-inline">160,500</span>&nbsp;bbl/d, p&nbsp;=&nbsp;0.87.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <p class="eyebrow">08 &middot; The record</p>
+        <h2>Every installation</h2>
+        <p>Sorted by water depth. Click any column heading to re-sort; the filters above apply here too.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><button class="th" data-sort="n" type="button">Installation</button></th>
+              <th><button class="th" data-sort="t" type="button">Type</button></th>
+              <th><button class="th" data-sort="b" type="button">Basin</button></th>
+              <th><button class="th" data-sort="o" type="button">Operator</button></th>
+              <th><button class="th" data-sort="d" data-dir="desc" type="button">Depth (m)</button></th>
+              <th><button class="th" data-sort="y" type="button">Start-up</button></th>
+              <th><button class="th" data-sort="oil" type="button">Oil (bbl/d)</button></th>
+              <th><button class="th" data-sort="gas" type="button">Gas (k m³/d)</button></th>
+              <th><button class="th" data-sort="oii" type="button">OII</button></th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <p class="chart-note">OII is an exploratory metric created for this analysis and is only defined for
+      units reporting depth and both capacities.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Read this with its limits.</strong> The dataset covers the operating installations present in
+    the source file. Installed capacity is not actual production. Capacity is missing for 16 units on oil and
+    15 on gas, and those gaps are not random — they are concentrated in fixed and wellhead platforms, so any
+    capacity-based comparison is largely a comparison between floating units.</p>
+    <ul class="caveats">
+      <li>Water depth alone does not represent engineering complexity, and age does not represent technology level.</li>
+      <li>Correlation does not imply causation. Every relationship here is an association within one snapshot.</li>
+      <li>The two indices are exploratory tools whose values only mean something relative to the other units in this file.</li>
+      <li>Clusters are statistical groups, not official offshore classifications.</li>
+    </ul>
+    <p style="margin-top:1.2rem">Analysis, cleaning rules and notebooks: <strong>Bruno van Ham Colchete</strong>.
+    Full methodology, source code and reproducible notebooks live in the project repository.</p>
+  </div>
+</footer>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+
+const PLATFORMS = [{"n":"FPSO ALEXANDRE DE GUSMÃO","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1890,"y":2025,"oil":180000,"gas":12000,"lat":-24.5596,"lon":-42.1883,"psi":85.4,"oii":74.7,"c":"Recent deepwater, large capacity","f":"AnC_MERO / MERO","fs":"Shuttle tanker"},{"n":"FPSO ALMIRANTE BARROSO","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1900,"y":2023,"oil":173640,"gas":6291,"lat":-24.5925,"lon":-42.5673,"psi":71.6,"oii":68.5,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker"},{"n":"FPSO ALMIRANTE TAMANDARE","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1985,"y":2025,"oil":270000,"gas":12000,"lat":-24.7436,"lon":-42.5133,"psi":96.1,"oii":83.9,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker"},{"n":"FPSO ANITA GARIBALDI","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":670,"y":2023,"oil":80000,"gas":6622,"lat":-22.3958,"lon":-40.1083,"psi":46.6,"oii":40.6,"c":"Mid-generation deepwater","f":"ESPADIM / MARLIM / MARLIM SUL / VOADOR","fs":"Shuttle tanker and pipeline"},{"n":"FPSO ANNA NERY","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":927,"y":2023,"oil":70000,"gas":3792,"lat":-22.4639,"lon":-40.0573,"psi":22,"oii":30.2,"c":"Mid-generation deepwater","f":"MARLIM / MARLIM SUL","fs":"Shuttle tanker and pipeline"},{"n":"FPSO ATLANTA","b":"Santos","o":"Brava","t":"FPSO","g":"FPSO","d":1550,"y":2024,"oil":50000,"gas":350,"lat":-24.0991,"lon":-41.887,"psi":10.2,"oii":33.3,"c":"Mid-generation deepwater","f":"ATLANTA","fs":"Shuttle tanker"},{"n":"FPSO BACALHAU","b":"Santos","o":"Equinor","t":"FPSO","g":"FPSO","d":2100,"y":2025,"oil":220000,"gas":15000,"lat":-25.4761,"lon":-43.9391,"psi":97.2,"oii":89,"c":"Recent deepwater, large capacity","f":"BACALHAU / BACALHAU NORTE","fs":"Shuttle tanker"},{"n":"FPSO BRAVO","b":"Campos","o":"PRIO Bravo","t":"FPSO","g":"FPSO","d":105,"y":2013,"oil":100000,"gas":1500,"lat":-23.1358,"lon":-41.0735,"psi":19.7,"oii":18.8,"c":"Mid-generation deepwater","f":"TUBARÃO MARTELO","fs":"Shuttle tanker"},{"n":"FPSO CARIOCA","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2140,"y":2021,"oil":180000,"gas":6091,"lat":-25.227,"lon":-42.5703,"psi":76,"oii":82.9,"c":"Recent deepwater, large capacity","f":"SÉPIA / SÉPIA LESTE / SÉPIA_ECO","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE ANCHIETA","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1221,"y":2012,"oil":100000,"gas":3500,"lat":-21.3376,"lon":-40.0572,"psi":25.6,"oii":35.9,"c":"Mid-generation deepwater","f":"AnC_Jubarte_Nordeste / AnC_Jubarte_Sudoeste / ARGONAUTA / JUBARTE","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE ANGRA DOS REIS","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2140,"y":2010,"oil":100637,"gas":5000,"lat":-25.5448,"lon":-42.8402,"psi":35.4,"oii":62.6,"c":"Recent deepwater, large capacity","f":"AnC_TUPI / SUL DE TUPI / TUPI","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE CAMPOS DOS GOYTACAZES","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":765,"y":2018,"oil":150000,"gas":3300,"lat":-22.9534,"lon":-40.7255,"psi":34.7,"oii":35.3,"c":"Mid-generation deepwater","f":"ESPADARTE / TARTARUGA VERDE / TARTARUGA VERDE SUDOESTE","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE CARAGUATATUBA - CCG (MV-27)","b":"Santos","o":"TotalEnergies","t":"FPSO","g":"FPSO","d":2140,"y":2016,"oil":120764,"gas":4739,"lat":-25.5187,"lon":-43.4665,"psi":36.2,"oii":63,"c":"Recent deepwater, large capacity","f":"LAPA","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE ILHABELA","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2140,"y":2014,"oil":150000,"gas":6000,"lat":-25.6728,"lon":-43.2062,"psi":51.5,"oii":70.6,"c":"Recent deepwater, large capacity","f":"NORDESTE DE SAPINHOÁ / NOROESTE DE SAPINHOÁ / SAPINHOÁ / SUDOESTE DE SAPINHOÁ","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE ITAGUAÍ","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2240,"y":2015,"oil":150955,"gas":8000,"lat":-25.1416,"lon":-42.9447,"psi":70.7,"oii":84.1,"c":"Recent deepwater, large capacity","f":"TUPI","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE ITAJAÍ","b":"Santos","o":"Karoon","t":"FPSO","g":"FPSO","d":275,"y":2013,"oil":80000,"gas":2000,"lat":-26.4646,"lon":-46.5301,"psi":17.3,"oii":23.4,"c":"Mid-generation deepwater","f":"BAÚNA","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE MANGARATIBA","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2200,"y":2014,"oil":150955,"gas":8000,"lat":-25.2041,"lon":-42.8786,"psi":70.7,"oii":83.4,"c":"Recent deepwater, large capacity","f":"TUPI","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE MARICÁ","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2120,"y":2016,"oil":150000,"gas":6000,"lat":-25.4488,"lon":-42.7531,"psi":51.5,"oii":67.4,"c":"Recent deepwater, large capacity","f":"AnC_TUPI / SUL DE TUPI / TUPI","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE PARATY","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2120,"y":2012,"oil":120139,"gas":5000,"lat":-25.3944,"lon":-42.7618,"psi":37.4,"oii":60.4,"c":"Recent deepwater, large capacity","f":"AnC_TUPI / SUL DE TUPI / TUPI","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE SAQUAREMA","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2120,"y":2016,"oil":150000,"gas":6000,"lat":-25.4913,"lon":-42.7813,"psi":51.5,"oii":67.4,"c":"Recent deepwater, large capacity","f":"AnC_TUPI / SUL DE TUPI / TUPI","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE SÃO PAULO","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2140,"y":2013,"oil":120000,"gas":5000,"lat":-25.7993,"lon":-43.2628,"psi":36.6,"oii":63.2,"c":"Recent deepwater, large capacity","f":"NORDESTE DE SAPINHOÁ / NOROESTE DE SAPINHOÁ / SAPINHOÁ / SUDOESTE DE SAPINHOÁ","fs":"Shuttle tanker"},{"n":"FPSO CIDADE DE VITÓRIA","b":"Espírito Santo","o":"BW Energy","t":"FPSO","g":"FPSO","d":1386,"y":2007,"oil":100637,"gas":3500,"lat":-20.0428,"lon":-39.5256,"psi":28.4,"oii":40.5,"c":"Mid-generation deepwater","f":"GOLFINHO","fs":"Shuttle tanker"},{"n":"FPSO ESPIRITO SANTO","b":"Campos","o":"Shell","t":"FPSO","g":"FPSO","d":1780,"y":2009,"oil":100000,"gas":177,"lat":-21.2086,"lon":-39.7427,"psi":16.6,"oii":39.1,"c":"Mid-generation deepwater","f":"ABALONE / AnC_ARGONAUTA_ME1 / ARGONAUTA / OSTRA","fs":"Shuttle tanker"},{"n":"FPSO FORTE","b":"Campos","o":"PRIO Forte","t":"FPSO","g":"FPSO","d":1230,"y":2006,"oil":180000,"gas":6000,"lat":-22.0864,"lon":-39.828,"psi":68.6,"oii":58,"c":"Mid-generation deepwater","f":"ALBACORA / ALBACORA LESTE","fs":"Shuttle tanker"},{"n":"FPSO FRADE","b":"Campos","o":"PRIO Forte","t":"FPSO","g":"FPSO","d":null,"y":2009,"oil":100000,"gas":3,"lat":-21.8833,"lon":-39.8514,"psi":12.7,"oii":null,"c":null,"f":"FRADE / WAHOO","fs":"Shuttle tanker"},{"n":"FPSO GUANABARA","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1930,"y":2021,"oil":190000,"gas":12000,"lat":-24.5837,"lon":-42.2563,"psi":90.9,"oii":79.4,"c":"Recent deepwater, large capacity","f":"AnC_MERO / MERO","fs":"Shuttle tanker"},{"n":"FPSO MARECHAL DUQUE DE CAXIAS","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2070,"y":2024,"oil":200000,"gas":13500,"lat":-24.6862,"lon":-42.2932,"psi":94.1,"oii":86.8,"c":"Recent deepwater, large capacity","f":"AnC_MERO / MERO","fs":"Shuttle tanker"},{"n":"FPSO MARIA QUITÉRIA","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1385,"y":2024,"oil":100000,"gas":5000,"lat":-21.27,"lon":-39.9976,"psi":32.6,"oii":41.9,"c":"Mid-generation deepwater","f":"AnC_Jubarte_Nordeste / AnC_Jubarte_Sudoeste / ARGONAUTA / JUBARTE","fs":"Shuttle tanker and pipeline"},{"n":"FPSO PEREGRINO","b":"Campos","o":"PRIO Tigris","t":"FPSO","g":"FPSO","d":98,"y":2011,"oil":18239,"gas":364,"lat":-23.3173,"lon":-41.2574,"psi":7.8,"oii":11,"c":"Older shallow-water units","f":"PEREGRINO","fs":"Shuttle tanker"},{"n":"FPSO PIONEIRO DE LIBRA","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1920,"y":2017,"oil":50318,"gas":4000,"lat":-24.54,"lon":-42.1318,"psi":22.7,"oii":44.7,"c":"Mid-generation deepwater","f":"AnC_MERO / MERO","fs":"Shuttle tanker"},{"n":"FPSO SEPETIBA","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2000,"y":2023,"oil":225100,"gas":15000,"lat":-24.6308,"lon":-42.2645,"psi":98,"oii":85.6,"c":"Recent deepwater, large capacity","f":"AnC_MERO / MERO","fs":"Shuttle tanker"},{"n":"PEREGRINO A","b":"Campos","o":"PRIO Tigris","t":"Fixed (Jacket)","g":"Fixed","d":105,"y":2011,"oil":null,"gas":null,"lat":-23.3338,"lon":-41.298,"psi":null,"oii":null,"c":null,"f":"PEREGRINO","fs":"Pipeline"},{"n":"PEREGRINO B","b":"Campos","o":"PRIO Tigris","t":"Fixed (Jacket)","g":"Fixed","d":121,"y":2011,"oil":null,"gas":null,"lat":-23.2954,"lon":-41.2074,"psi":null,"oii":null,"c":null,"f":"PEREGRINO","fs":"Pipeline"},{"n":"PEREGRINO C","b":"Campos","o":"PRIO Tigris","t":"Fixed (Jacket)","g":"Fixed","d":121,"y":2021,"oil":null,"gas":null,"lat":-23.3482,"lon":-41.4088,"psi":null,"oii":null,"c":null,"f":"PEREGRINO / PITANGOLA","fs":"Pipeline"},{"n":"PETROBRAS 25","b":"Campos","o":"Petrobras","t":"Semi-submersible","g":"Semi-submersible","d":570,"y":1996,"oil":120768,"gas":3250,"lat":-22.1095,"lon":-39.9169,"psi":30,"oii":31.7,"c":"Mid-generation deepwater","f":"ALBACORA","fs":"Pipeline"},{"n":"PETROBRAS 31","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":325,"y":1998,"oil":200000,"gas":2900,"lat":-22.1302,"lon":-39.9666,"psi":56.6,"oii":43.7,"c":"Mid-generation deepwater","f":"ALBACORA / AnC_Forno","fs":"Shuttle tanker"},{"n":"PETROBRAS 40","b":"Campos","o":"Petrobras","t":"Semi-submersible","g":"Semi-submersible","d":1080,"y":2001,"oil":202846,"gas":6000,"lat":-22.5474,"lon":-40.0674,"psi":76.9,"oii":59.6,"c":"Mid-generation deepwater","f":"MARLIM / MARLIM LESTE / MARLIM SUL","fs":"Pipeline"},{"n":"PETROBRAS 43","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":800,"y":2004,"oil":174000,"gas":6000,"lat":-22.5501,"lon":-40.2594,"psi":64.2,"oii":50.7,"c":"Mid-generation deepwater","f":"BARRACUDA / CARATINGA","fs":"Shuttle tanker"},{"n":"PETROBRAS 48","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1032,"y":2005,"oil":150000,"gas":6000,"lat":-22.6639,"lon":-40.2402,"psi":51.5,"oii":45.6,"c":"Mid-generation deepwater","f":"BARRACUDA / CARATINGA","fs":"Shuttle tanker"},{"n":"PETROBRAS 51","b":"Campos","o":"Petrobras","t":"Semi-submersible","g":"Semi-submersible","d":1260,"y":2009,"oil":180000,"gas":6000,"lat":-22.6344,"lon":-40.0936,"psi":68.6,"oii":59.3,"c":"Mid-generation deepwater","f":"MARLIM SUL","fs":"Pipeline"},{"n":"PETROBRAS 53","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1068,"y":2008,"oil":180000,"gas":6000,"lat":-22.424,"lon":-39.9577,"psi":68.6,"oii":54.8,"c":"Mid-generation deepwater","f":"MARLIM LESTE","fs":"Pipeline"},{"n":"PETROBRAS 54","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1400,"y":2007,"oil":190000,"gas":4000,"lat":-21.9691,"lon":-39.8253,"psi":62,"oii":58.6,"c":"Mid-generation deepwater","f":"RONCADOR","fs":"Shuttle tanker"},{"n":"PETROBRAS 55","b":"Campos","o":"Petrobras","t":"Semi-submersible","g":"Semi-submersible","d":1795,"y":2014,"oil":180000,"gas":4000,"lat":-21.9932,"lon":-39.7395,"psi":56.5,"oii":59.6,"c":"Recent deepwater, large capacity","f":"RONCADOR","fs":"Pipeline"},{"n":"PETROBRAS 56","b":"Campos","o":"Petrobras","t":"Semi-submersible","g":"Semi-submersible","d":1645,"y":2011,"oil":141000,"gas":6000,"lat":-22.624,"lon":-39.9895,"psi":49.1,"oii":54.1,"c":"Mid-generation deepwater","f":"MARLIM SUL","fs":"Pipeline"},{"n":"PETROBRAS 57","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1258,"y":2010,"oil":180000,"gas":2000,"lat":-21.24,"lon":-40.0481,"psi":48.3,"oii":48.5,"c":"Mid-generation deepwater","f":"JUBARTE","fs":"Shuttle tanker"},{"n":"PETROBRAS 58","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1399,"y":2014,"oil":180018,"gas":6000,"lat":-21.2151,"lon":-39.9974,"psi":72.9,"oii":63.4,"c":"Recent deepwater, large capacity","f":"AnC_Jubarte_Nordeste / AnC_Jubarte_Sudoeste / ARGONAUTA / BALEIA ANÃ / JUBARTE","fs":"Shuttle tanker"},{"n":"PETROBRAS 62","b":"Campos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1580,"y":2014,"oil":180000,"gas":6000,"lat":-21.9408,"lon":-39.7861,"psi":68.6,"oii":63.1,"c":"Recent deepwater, large capacity","f":"RONCADOR","fs":"Shuttle tanker"},{"n":"PETROBRAS 66","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2150,"y":2017,"oil":150955,"gas":6000,"lat":-25.6028,"lon":-42.8207,"psi":55.9,"oii":74.7,"c":"Recent deepwater, large capacity","f":"AnC_TUPI / SUL DE TUPI / TUPI","fs":"Shuttle tanker"},{"n":"PETROBRAS 67","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2130,"y":2018,"oil":150950,"gas":6000,"lat":-25.3299,"lon":-42.6927,"psi":53.9,"oii":69.9,"c":"Recent deepwater, large capacity","f":"AnC_TUPI / SUL DE TUPI / TUPI","fs":"Shuttle tanker"},{"n":"PETROBRAS 68","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2280,"y":2018,"oil":163000,"gas":6000,"lat":-25.023,"lon":-42.6678,"psi":58.7,"oii":78.7,"c":"Recent deepwater, large capacity","f":"BERBIGÃO / NORTE DE BERBIGÃO / SUL DE BERBIGÃO","fs":"Shuttle tanker"},{"n":"PETROBRAS 69","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2170,"y":2018,"oil":173000,"gas":6000,"lat":-25.6579,"lon":-42.8594,"psi":62.6,"oii":78.8,"c":"Recent deepwater, large capacity","f":"AnC_TUPI / SUL DE TUPI / TUPI","fs":"Shuttle tanker"},{"n":"PETROBRAS 70","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2288,"y":2020,"oil":161000,"gas":6000,"lat":-24.9521,"lon":-42.4684,"psi":57.9,"oii":78.9,"c":"Recent deepwater, large capacity","f":"AnC_NORTE_ATAPU / ATAPU / ATAPU_ECO / OESTE DE ATAPU","fs":"Shuttle tanker"},{"n":"PETROBRAS 71","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2010,"y":2023,"oil":150955,"gas":6000,"lat":-24.7772,"lon":-42.7206,"psi":55.9,"oii":65.1,"c":"Recent deepwater, large capacity","f":"ITAPU / ITAPU_ECO","fs":"Shuttle tanker"},{"n":"PETROBRAS 74","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1950,"y":2018,"oil":169000,"gas":7000,"lat":-24.6481,"lon":-42.5178,"psi":71.6,"oii":70.4,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker"},{"n":"PETROBRAS 75","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2015,"y":2018,"oil":169000,"gas":7000,"lat":-24.789,"lon":-42.5097,"psi":71.6,"oii":73.6,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker"},{"n":"PETROBRAS 76","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2025,"y":2018,"oil":169000,"gas":7000,"lat":-24.689,"lon":-42.5058,"psi":71.6,"oii":74.3,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker"},{"n":"PETROBRAS 77","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1980,"y":2019,"oil":169000,"gas":7000,"lat":-24.6365,"lon":-42.412,"psi":71.6,"oii":71,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker"},{"n":"PETROBRAS 78","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":2030,"y":2025,"oil":180000,"gas":7200,"lat":-24.6802,"lon":-42.3829,"psi":81.9,"oii":80,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker and pipeline"},{"n":"PETROBRAS 79","b":"Santos","o":"Petrobras","t":"FPSO","g":"FPSO","d":1770,"y":2026,"oil":180000,"gas":7200,"lat":-24.5436,"lon":-42.4695,"psi":81.9,"oii":71.1,"c":"Recent deepwater, large capacity","f":"BÚZIOS / BÚZIOS_ECO / TAMBUATÁ","fs":"Shuttle tanker and pipeline"},{"n":"PLATAFORMA 08","b":"Campos","o":"Trident Energy","t":"Semi-submersible","g":"Semi-submersible","d":423,"y":1993,"oil":null,"gas":null,"lat":-22.6731,"lon":-40.5465,"psi":null,"oii":null,"c":null,"f":"MARIMBÁ","fs":"Pipeline"},{"n":"PLATAFORMA 3R-1","b":"Espírito Santo","o":"3R Petroleum","t":"Fixed (Jacket)","g":"Fixed","d":67,"y":2006,"oil":null,"gas":null,"lat":-19.5628,"lon":-39.2553,"psi":null,"oii":null,"c":null,"f":"PEROÁ","fs":"Pipeline"},{"n":"PLATAFORMA 3R-2","b":"Campos","o":"3R Petroleum","t":"TLP","g":"TLP","d":1185,"y":2014,"oil":null,"gas":null,"lat":-23.516,"lon":-41.0613,"psi":null,"oii":null,"c":null,"f":"PAPA-TERRA","fs":"Pipeline"},{"n":"PLATAFORMA 3R-3","b":"Campos","o":"3R Petroleum","t":"FPSO","g":"FPSO","d":1165,"y":2013,"oil":140000,"gas":1000,"lat":-23.514,"lon":-41.0646,"psi":26.1,"oii":34.8,"c":"Mid-generation deepwater","f":"PAPA-TERRA","fs":"Shuttle tanker"},{"n":"PLATAFORMA 65","b":"Campos","o":"Trident Energy","t":"Semi-submersible","g":"Semi-submersible","d":120,"y":1966,"oil":33320,"gas":49,"lat":-22.7018,"lon":-40.6771,"psi":6.3,"oii":15,"c":"Older shallow-water units","f":"BONITO / ENCHOVA","fs":"Pipeline"},{"n":"PLATAFORMA DE ARABAIANA 1","b":"Potiguar","o":"Petrobras","t":"Fixed (Caisson)","g":"Fixed","d":30,"y":2001,"oil":null,"gas":null,"lat":-4.6948,"lon":-36.7246,"psi":null,"oii":null,"c":null,"f":"ARABAIANA","fs":"Pipeline"},{"n":"PLATAFORMA DE CARAPEBA 1","b":"Campos","o":"Perenco","t":"Fixed (Jacket)","g":"Fixed","d":86,"y":1988,"oil":null,"gas":null,"lat":-22.2451,"lon":-40.443,"psi":null,"oii":null,"c":null,"f":"CARAPEBA","fs":"Pipeline"},{"n":"PLATAFORMA DE CARAPEBA 2","b":"Campos","o":"Perenco","t":"Fixed (Jacket)","g":"Fixed","d":87,"y":1988,"oil":null,"gas":null,"lat":-22.2336,"lon":-40.4152,"psi":null,"oii":null,"c":null,"f":"CARAPEBA","fs":"Pipeline"},{"n":"PLATAFORMA DE CARAPEBA 3","b":"Campos","o":"Perenco","t":"Fixed (Jacket)","g":"Fixed","d":86,"y":1994,"oil":null,"gas":null,"lat":-22.245,"lon":-40.4423,"psi":null,"oii":null,"c":null,"f":"CARAPEBA","fs":"Pipeline"},{"n":"PLATAFORMA DE ENCHOVA","b":"Campos","o":"Trident Energy","t":"Fixed (Jacket)","g":"Fixed","d":116,"y":1983,"oil":98121,"gas":3895,"lat":-22.7084,"lon":-40.6932,"psi":25.1,"oii":23.5,"c":"Older shallow-water units","f":"BONITO / ENCHOVA / ENCHOVA OESTE","fs":"Pipeline"},{"n":"PLATAFORMA DE GAROUPA","b":"Campos","o":"Petrobras","t":"Fixed (Jacket)","g":"Fixed","d":120,"y":1984,"oil":57080,"gas":3000,"lat":-22.3748,"lon":-40.4175,"psi":17.3,"oii":20.5,"c":"Older shallow-water units","f":"GAROUPA","fs":"Pipeline"},{"n":"PLATAFORMA DE MANATI","b":"Camamu","o":"Petrobras","t":"Fixed (Jacket)","g":"Fixed","d":37,"y":2007,"oil":null,"gas":6,"lat":-13.49,"lon":-38.8123,"psi":null,"oii":null,"c":null,"f":"MANATI","fs":"Pipeline"},{"n":"PLATAFORMA DE MEXILHÃO","b":"Santos","o":"Petrobras","t":"Fixed (Jacket)","g":"Fixed","d":172,"y":2011,"oil":19554,"gas":150000,"lat":-24.3532,"lon":-44.3828,"psi":52.4,"oii":40.3,"c":"Gas-weighted (single unit)","f":"MEXILHÃO","fs":"Pipeline"},{"n":"PLATAFORMA DE PAMPO 1","b":"Campos","o":"Trident Energy","t":"Fixed (Jacket)","g":"Fixed","d":115,"y":1984,"oil":14300,"gas":144,"lat":-22.798,"lon":-40.7625,"psi":3.9,"oii":12.2,"c":"Older shallow-water units","f":"LINGUADO / PAMPO","fs":"Pipeline"},{"n":"PLATAFORMA DE PARGO 1A","b":"Campos","o":"Perenco","t":"Fixed (Jacket)","g":"Fixed","d":101,"y":1988,"oil":30000,"gas":170,"lat":-22.2556,"lon":-40.3299,"psi":7.1,"oii":11.2,"c":"Older shallow-water units","f":"PARGO","fs":"Pipeline"},{"n":"PLATAFORMA DE PESCADA 1B","b":"Potiguar","o":"Petrobras","t":"Fixed (Caisson)","g":"Fixed","d":17,"y":1998,"oil":null,"gas":null,"lat":-4.7045,"lon":-36.8256,"psi":null,"oii":null,"c":null,"f":"PESCADA","fs":"Pipeline"},{"n":"PLATAFORMA DE PESCADA 2","b":"Potiguar","o":"Petrobras","t":"Fixed (Caisson)","g":"Fixed","d":17,"y":1999,"oil":null,"gas":null,"lat":-4.7184,"lon":-36.8358,"psi":null,"oii":null,"c":null,"f":"PESCADA","fs":"Pipeline"},{"n":"PLATAFORMA DE VERMELHO 1","b":"Campos","o":"Perenco","t":"Fixed (Jacket)","g":"Fixed","d":80,"y":1989,"oil":null,"gas":null,"lat":-22.1607,"lon":-40.2787,"psi":null,"oii":null,"c":null,"f":"VERMELHO","fs":"Pipeline"},{"n":"PLATAFORMA DE VERMELHO 3","b":"Campos","o":"Perenco","t":"Fixed (Jacket)","g":"Fixed","d":82,"y":1989,"oil":null,"gas":null,"lat":-22.1897,"lon":-40.3032,"psi":null,"oii":null,"c":null,"f":"VERMELHO","fs":"Pipeline"},{"n":"POLVO A","b":"Campos","o":"PRIO Bravo","t":"Fixed (Jacket)","g":"Fixed","d":105,"y":2007,"oil":null,"gas":null,"lat":-23.0838,"lon":-40.9954,"psi":null,"oii":null,"c":null,"f":"POLVO","fs":"Pipeline"}];
+
+/* ------------------------------------------------------------------ helpers */
+const $ = (s) => document.querySelector(s);
+const fmt = (v) => (v === null || v === undefined ? "—" : v.toLocaleString("en-US"));
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const scale = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) / (d1 - d0)) * (r1 - r0);
+
+const GROUPS = ["FPSO", "Fixed", "Semi-submersible", "TLP"];
+const GROUP_COLOR = { "FPSO": "var(--fpso)", "Fixed": "var(--fixed)", "Semi-submersible": "var(--semi)", "TLP": "var(--tlp)" };
+const CLUSTERS = ["Recent deepwater, large capacity", "Mid-generation deepwater", "Older shallow-water units", "Gas-weighted (single unit)"];
+const CLUSTER_COLOR = { [CLUSTERS[0]]: "var(--fpso)", [CLUSTERS[1]]: "var(--semi)", [CLUSTERS[2]]: "var(--fixed)", [CLUSTERS[3]]: "var(--tlp)" };
+const SEA = ["var(--sea-1)", "var(--sea-2)", "var(--sea-3)", "var(--sea-4)", "var(--sea-5)"];
+
+let TIPS = [];
+const tipAttr = (html) => { TIPS.push(html); return `data-tip="${TIPS.length - 1}" tabindex="-1"`; };
+
+function rowTip(p) {
+  return `<b>${esc(p.n)}</b>
+    <div class="r"><span>Type</span><span>${esc(p.t)}</span></div>
+    <div class="r"><span>Basin</span><span>${esc(p.b)}</span></div>
+    <div class="r"><span>Operator</span><span>${esc(p.o)}</span></div>
+    <div class="r"><span>Depth</span><span>${fmt(p.d)} m</span></div>
+    <div class="r"><span>Start-up</span><span>${p.y === null ? "—" : p.y}</span></div>
+    <div class="r"><span>Oil</span><span>${fmt(p.oil)} bbl/d</span></div>
+    <div class="r"><span>Gas</span><span>${fmt(p.gas)} k m³/d</span></div>`;
+}
+
+function svg(w, h, inner, label) {
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+}
+
+const median = (arr) => {
+  const v = arr.filter((x) => x !== null && x !== undefined).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+};
+
+/* ------------------------------------------------------------------- charts */
+
+function heroChart(data) {
+  const W = 940, H = 520, L = 56, R = 16, T = 14, B = 40;
+  const x = scale(1964, 2028, L, W - R);
+  const y = scale(0, 2400, T, H - B);
+  const maxOil = 270000;
+  let s = "";
+
+  // Sea: five 500 m bands, light at the surface, dark at depth.
+  for (let i = 0; i < 5; i++) {
+    const y0 = y(i * 500), y1 = y(Math.min((i + 1) * 500, 2400));
+    s += `<rect x="${L}" y="${y0}" width="${W - R - L}" height="${y1 - y0}" fill="${SEA[i]}" opacity="0.5"/>`;
+  }
+  for (let d = 0; d <= 2400; d += 500) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(d)}" y2="${y(d)}" stroke="var(--grid)" stroke-width="1"/>`;
+    s += `<text class="ax" x="${L - 9}" y="${y(d) + 4}" text-anchor="end">${fmt(d)}</text>`;
+  }
+  for (let yr = 1970; yr <= 2025; yr += 10) {
+    s += `<text class="ax" x="${x(yr)}" y="${H - B + 20}" text-anchor="middle">${yr}</text>`;
+  }
+  s += `<text class="ax-title" x="${L}" y="${H - 6}">Start-up year</text>`;
+  s += `<text class="ax-title" x="${L}" y="${T - 2}">Water depth (m)</text>`;
+
+  data.forEach((p) => {
+    if (p.d === null || p.y === null) return;
+    const r = 4 + 9 * Math.sqrt((p.oil || 0) / maxOil);
+    s += `<circle class="mark" ${tipAttr(rowTip(p))} cx="${x(p.y).toFixed(1)}" cy="${y(p.d).toFixed(1)}" r="${r.toFixed(1)}"
+      fill="${GROUP_COLOR[p.g]}" fill-opacity="0.9" stroke="var(--surface)" stroke-width="1.4"/>`;
+  });
+  return svg(W, H, s, "Water depth against start-up year for every installation");
+}
+
+function cohortChart(data) {
+  const W = 470, H = 300, L = 46, R = 12, T = 14, B = 40;
+  const groups = new Map();
+  data.forEach((p) => {
+    if (p.y === null) return;
+    const c = Math.floor(p.y / 5) * 5;
+    if (!groups.has(c)) groups.set(c, []);
+    groups.get(c).push(p.d);
+  });
+  const keys = [...groups.keys()].sort((a, b) => a - b);
+  if (!keys.length) return `<p class="chart-note">No installations match the current filters.</p>`;
+  const maxD = Math.max(2200, ...keys.map((k) => median(groups.get(k)) || 0));
+  const y = scale(0, maxD, T, H - B);
+  const bw = (W - L - R) / keys.length;
+  let s = `<line x1="${L}" x2="${W - R}" y1="${T}" y2="${T}" stroke="var(--line)" stroke-width="1"/>`;
+  for (let d = 0; d <= maxD; d += 500) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(d)}" y2="${y(d)}" stroke="var(--grid)" stroke-width="1" opacity=".7"/>`;
+    s += `<text class="ax" x="${L - 8}" y="${y(d) + 4}" text-anchor="end">${d}</text>`;
+  }
+  keys.forEach((k, i) => {
+    const med = median(groups.get(k));
+    if (med === null) return;
+    const cx = L + bw * i + bw / 2;
+    const w = Math.min(26, bw * 0.55);
+    s += `<rect class="mark" ${tipAttr(`<b>${k}–${k + 4}</b><div class="r"><span>Installations</span><span>${groups.get(k).length}</span></div><div class="r"><span>Median depth</span><span>${fmt(med)} m</span></div>`)}
+      x="${cx - w / 2}" y="${T}" width="${w}" height="${y(med) - T}" fill="var(--sea-4)" rx="1"/>`;
+    s += `<text class="bar-label" x="${cx}" y="${y(med) + 13}" text-anchor="middle">${Math.round(med)}</text>`;
+    if (i % 2 === 0) s += `<text class="ax" x="${cx}" y="${H - B + 22}" text-anchor="middle">${k}</text>`;
+  });
+  s += `<text class="ax-title" x="${L - 8}" y="${H - 6}" text-anchor="start">Bars hang from the surface: longer means deeper</text>`;
+  return svg(W, H, s, "Median water depth of each five-year start-up cohort");
+}
+
+function evolutionChart(data) {
+  const W = 470, H = 300, L = 34, R = 12, T = 26, B = 40;
+  const groups = new Map();
+  data.forEach((p) => {
+    if (p.y === null) return;
+    const c = Math.floor(p.y / 5) * 5;
+    if (!groups.has(c)) groups.set(c, {});
+    groups.get(c)[p.g] = (groups.get(c)[p.g] || 0) + 1;
+  });
+  const keys = [...groups.keys()].sort((a, b) => a - b);
+  if (!keys.length) return `<p class="chart-note">No installations match the current filters.</p>`;
+  const maxN = Math.max(...keys.map((k) => Object.values(groups.get(k)).reduce((a, b) => a + b, 0)));
+  const y = scale(0, maxN, H - B, T);
+  const bw = (W - L - R) / keys.length;
+  let s = "";
+  for (let n = 0; n <= maxN; n += Math.max(1, Math.ceil(maxN / 4))) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--grid)" stroke-width="1" opacity=".7"/>`;
+    s += `<text class="ax" x="${L - 8}" y="${y(n) + 4}" text-anchor="end">${n}</text>`;
+  }
+  keys.forEach((k, i) => {
+    const cx = L + bw * i + bw / 2;
+    const w = Math.min(28, bw * 0.6);
+    let acc = 0;
+    GROUPS.forEach((g) => {
+      const n = groups.get(k)[g] || 0;
+      if (!n) return;
+      const y0 = y(acc + n), y1 = y(acc);
+      s += `<rect class="mark" ${tipAttr(`<b>${k}–${k + 4}</b><div class="r"><span>${esc(g)}</span><span>${n}</span></div>`)}
+        x="${cx - w / 2}" y="${y0}" width="${w}" height="${Math.max(1, y1 - y0 - 2)}" fill="${GROUP_COLOR[g]}" rx="1"/>`;
+      acc += n;
+    });
+    if (i % 2 === 0) s += `<text class="ax" x="${cx}" y="${H - B + 22}" text-anchor="middle">${k}</text>`;
+  });
+  return svg(W, H, s, "Installations entering operation by five-year cohort and platform type");
+}
+
+function mapChart(data) {
+  const W = 470, H = 560, L = 44, R = 14, T = 16, B = 38;
+  const x = scale(-47.5, -35.5, L, W - R);
+  const y = scale(-3.5, -27.5, T, H - B);
+  const depthBin = (d) => (d === null ? 0 : d < 150 ? 0 : d < 700 ? 1 : d < 1400 ? 2 : d < 1900 ? 3 : 4);
+  let s = "";
+  for (let lon = -46; lon <= -36; lon += 2) {
+    s += `<line x1="${x(lon)}" x2="${x(lon)}" y1="${T}" y2="${H - B}" stroke="var(--grid)" stroke-width="1" opacity=".55"/>`;
+    s += `<text class="ax" x="${x(lon)}" y="${H - B + 18}" text-anchor="middle">${lon}°</text>`;
+  }
+  for (let lat = -5; lat >= -25; lat -= 5) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(lat)}" y2="${y(lat)}" stroke="var(--grid)" stroke-width="1" opacity=".55"/>`;
+    s += `<text class="ax" x="${L - 7}" y="${y(lat) + 4}" text-anchor="end">${lat}°</text>`;
+  }
+  const seen = {};
+  data.forEach((p) => {
+    if (p.lat === null || p.lon === null) return;
+    if (!seen[p.b]) seen[p.b] = { lat: 0, lon: 0, n: 0 };
+    seen[p.b].lat += p.lat; seen[p.b].lon += p.lon; seen[p.b].n++;
+    s += `<circle class="mark" ${tipAttr(rowTip(p))} cx="${x(p.lon).toFixed(1)}" cy="${y(p.lat).toFixed(1)}" r="5.5"
+      fill="${SEA[depthBin(p.d)]}" stroke="var(--ink-3)" stroke-width="0.8"/>`;
+  });
+  // Basin labels sit beside the centroid, flipped to the left when they would
+  // run off the plot, with a surface-coloured halo so they read over markers.
+  Object.entries(seen).forEach(([b, v]) => {
+    const cx = x(v.lon / v.n), cy = y(v.lat / v.n);
+    const flip = cx + b.length * 7 + 18 > W - R;
+    s += `<text class="cat-label" x="${flip ? cx - 14 : cx + 14}" y="${cy - 12}" font-weight="600"
+      text-anchor="${flip ? "end" : "start"}" stroke="var(--surface)" stroke-width="3.5"
+      paint-order="stroke" stroke-linejoin="round">${esc(b)}</text>`;
+  });
+  let key = "";
+  ["<150 m", "150–700", "700–1400", "1400–1900", ">1900 m"].forEach((lab, i) => {
+    key += `<rect x="${L + i * 78}" y="${H - 16}" width="11" height="11" fill="${SEA[i]}" stroke="var(--ink-3)" stroke-width="0.6"/>`;
+    key += `<text class="ax" x="${L + i * 78 + 16}" y="${H - 7}">${lab}</text>`;
+  });
+  return svg(W, H, s + key, "Map of offshore installations coloured by water depth");
+}
+
+function hbars(data, opts) {
+  const { W = 470, rowH = 26, L = 0, valueFmt = fmt, color = "var(--sea-4)", labelWidth = 128, label } = opts;
+  if (!data.length) return `<p class="chart-note">No installations match the current filters.</p>`;
+  const H = data.length * rowH + 16;
+  const max = Math.max(...data.map((d) => d.v)) || 1;
+  const x = scale(0, max, labelWidth, W - 64);
+  let s = "";
+  data.forEach((d, i) => {
+    const cy = 10 + i * rowH;
+    // Long names are trimmed to fit after layout by fitLabels(); the full name
+    // stays in the tooltip.
+    s += `<text class="cat-label" x="${labelWidth - 8}" y="${cy + 12}" text-anchor="end"
+      data-maxw="${labelWidth - 10}">${esc(d.k)}</text>`;
+    s += `<rect class="mark" ${tipAttr(d.tip || `<b>${esc(d.k)}</b><div class="r"><span>Value</span><span>${valueFmt(d.v)}</span></div>`)}
+      x="${labelWidth}" y="${cy + 2}" width="${Math.max(1.5, x(d.v) - labelWidth)}" height="${rowH - 10}" fill="${color}" rx="1.5"/>`;
+    s += `<text class="bar-label" x="${x(d.v) + 7}" y="${cy + 14}">${valueFmt(d.v)}</text>`;
+  });
+  return svg(W, H, s, label);
+}
+
+function basinsChart(data) {
+  const by = {};
+  data.forEach((p) => { (by[p.b] = by[p.b] || []).push(p); });
+  const rows = Object.entries(by)
+    .map(([k, v]) => ({
+      k, v: v.length,
+      tip: `<b>${esc(k)}</b><div class="r"><span>Installations</span><span>${v.length}</span></div>
+            <div class="r"><span>Median depth</span><span>${fmt(median(v.map((p) => p.d)))} m</span></div>
+            <div class="r"><span>Median start-up</span><span>${Math.round(median(v.map((p) => p.y)))}</span></div>`,
+      med: median(v.map((p) => p.d)),
+    }))
+    .sort((a, b) => b.v - a.v)
+    .map((r) => ({ ...r, k: `${r.k}  ·  ${r.med === null ? "—" : Math.round(r.med) + " m"}` }));
+  return hbars(rows, { rowH: 30, labelWidth: 150, color: "var(--sea-4)", label: "Installations per basin" });
+}
+
+function opCountChart(data) {
+  const by = {};
+  data.forEach((p) => { (by[p.o] = by[p.o] || []).push(p); });
+  const rows = Object.entries(by)
+    .map(([k, v]) => ({ k, v: v.length, tip: `<b>${esc(k)}</b><div class="r"><span>Installations</span><span>${v.length}</span></div><div class="r"><span>Reporting capacity</span><span>${v.filter((p) => p.oil !== null).length}</span></div>` }))
+    .sort((a, b) => b.v - a.v);
+  return hbars(rows, { rowH: 25, labelWidth: 118, color: "var(--sea-4)", label: "Installations per operator" });
+}
+
+function opCapChart(data) {
+  const by = {};
+  data.forEach((p) => { if (p.oil !== null) by[p.o] = (by[p.o] || 0) + p.oil; });
+  const rows = Object.entries(by).map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v);
+  return hbars(rows, { rowH: 25, labelWidth: 118, color: "var(--sea-3)", valueFmt: (v) => (v / 1000).toFixed(0) + "k", label: "Installed oil capacity per operator" });
+}
+
+function topOilChart(data) {
+  const rows = data.filter((p) => p.oil !== null).sort((a, b) => b.oil - a.oil).slice(0, 12)
+    .map((p) => ({ k: p.n.replace(/^PLATAFORMA DE /, "").replace(/^PETROBRAS /, "P-"), v: p.oil, tip: rowTip(p) }));
+  return hbars(rows, { rowH: 25, labelWidth: 196, color: "var(--sea-4)", valueFmt: (v) => (v / 1000).toFixed(0) + "k", label: "Highest installed oil capacity" });
+}
+
+function oiiChart(data) {
+  const rows = data.filter((p) => p.oii !== null).sort((a, b) => b.oii - a.oii).slice(0, 12)
+    .map((p) => ({ k: p.n.replace(/^PLATAFORMA DE /, "").replace(/^PETROBRAS /, "P-"), v: p.oii, tip: rowTip(p) + `<div class="r"><span>OII</span><span>${p.oii}</span></div>` }));
+  return hbars(rows, { rowH: 25, labelWidth: 196, color: "var(--sea-5)", valueFmt: (v) => v.toFixed(1), label: "Offshore Intensity Index, highest scores" });
+}
+
+function scatterChart(data, opts) {
+  const { W = 470, H = 336, L = 62, R = 14, T = 24, B = 42, xKey, yKey, xMax, yMax, xLabel, yLabel, colorBy, invertY = false } = opts;
+  const pts = data.filter((p) => p[xKey] !== null && p[yKey] !== null);
+  const x = scale(opts.xMin || 0, xMax, L, W - R);
+  const y = invertY ? scale(0, yMax, T, H - B) : scale(0, yMax, H - B, T);
+  let s = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = (yMax / 4) * i;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1" opacity=".7"/>`;
+    s += `<text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v >= 10000 ? v / 1000 + "k" : v}</text>`;
+  }
+  for (let i = 0; i <= 4; i++) {
+    const v = (opts.xMin || 0) + ((xMax - (opts.xMin || 0)) / 4) * i;
+    s += `<text class="ax" x="${x(v)}" y="${H - B + 20}" text-anchor="middle">${Math.round(v)}</text>`;
+  }
+  s += `<text class="ax-title" x="${L}" y="${H - 6}">${esc(xLabel)}</text>`;
+  s += `<text class="ax-title" x="0" y="${T - 11}">${esc(yLabel)}</text>`;
+  pts.forEach((p) => {
+    const c = colorBy === "cluster" ? (CLUSTER_COLOR[p.c] || "var(--ink-3)") : GROUP_COLOR[p.g];
+    s += `<circle class="mark" ${tipAttr(rowTip(p) + (colorBy === "cluster" && p.c ? `<div class="r"><span>Group</span><span>${esc(p.c)}</span></div>` : ""))}
+      cx="${x(p[xKey]).toFixed(1)}" cy="${y(p[yKey]).toFixed(1)}" r="5.5" fill="${c}" fill-opacity="0.88" stroke="var(--surface)" stroke-width="1.2"/>`;
+  });
+  return svg(W, H, s, opts.label || "");
+}
+
+/* -------------------------------------------------------------------- state */
+const state = { basin: "All", type: "All", sortKey: "d", sortDir: "desc" };
+
+function filtered() {
+  return PLATFORMS.filter((p) => {
+    if (state.basin === "Other") { if (["Campos", "Santos"].includes(p.b)) return false; }
+    else if (state.basin !== "All" && p.b !== state.basin) return false;
+    if (state.type !== "All" && p.g !== state.type) return false;
+    return true;
+  });
+}
+
+function renderFilters() {
+  const basins = ["All", "Campos", "Santos", "Other"];
+  const bg = $("#filter-basin");
+  basins.forEach((b) => {
+    const btn = document.createElement("button");
+    btn.className = "chip"; btn.type = "button"; btn.textContent = b;
+    btn.setAttribute("aria-pressed", String(state.basin === b));
+    btn.onclick = () => { state.basin = b; render(); };
+    btn.dataset.filter = "basin"; btn.dataset.value = b;
+    bg.appendChild(btn);
+  });
+  const tg = $("#filter-type");
+  ["All", ...GROUPS].forEach((t) => {
+    const btn = document.createElement("button");
+    btn.className = "chip"; btn.type = "button";
+    btn.innerHTML = (t === "All" ? "" : `<i class="dot" style="background:${GROUP_COLOR[t]}"></i>`) + esc(t);
+    btn.setAttribute("aria-pressed", String(state.type === t));
+    btn.onclick = () => { state.type = t; render(); };
+    btn.dataset.filter = "type"; btn.dataset.value = t;
+    tg.appendChild(btn);
+  });
+  $("#reset").onclick = () => { state.basin = "All"; state.type = "All"; render(); };
+
+  $("#legend-group").innerHTML = GROUPS.map((g) => `<span><i style="background:${GROUP_COLOR[g]}"></i>${esc(g)}</span>`).join("");
+  $("#legend-cluster").innerHTML =
+    CLUSTERS.map((c) => `<span><i style="background:${CLUSTER_COLOR[c]}"></i>${esc(c)}</span>`).join("") +
+    `<span><i style="background:var(--ink-3)"></i>Not clustered (capacity not reported)</span>`;
+}
+
+function renderStats(d) {
+  const oil = d.filter((p) => p.oil !== null);
+  const tiles = [
+    { v: d.length, k: "installations" },
+    { v: new Set(d.map((p) => p.o)).size, k: "operators" },
+    { v: fmt(Math.round(median(d.map((p) => p.d)))) + " m", k: "median water depth" },
+    { v: String(Math.round(median(d.map((p) => p.y)))), k: "median start-up year" },
+    { v: (oil.reduce((a, p) => a + p.oil, 0) / 1000).toFixed(0) + "k", k: `bbl/d installed · ${oil.length} of ${d.length} reporting` },
+  ];
+  $("#stats").innerHTML = tiles.map((t) => `<div class="stat"><div class="v">${t.v}</div><div class="k">${t.k}</div></div>`).join("");
+  $("#count-live").textContent = `${d.length} of ${PLATFORMS.length} installations`;
+}
+
+function renderTable(d) {
+  const { sortKey: k, sortDir } = state;
+  const sorted = [...d].sort((a, b) => {
+    const va = a[k], vb = b[k];
+    if (va === null) return 1;
+    if (vb === null) return -1;
+    const c = typeof va === "string" ? va.localeCompare(vb) : va - vb;
+    return sortDir === "asc" ? c : -c;
+  });
+  $("#table-body").innerHTML = sorted.map((p) => `<tr>
+      <td>${esc(p.n)}</td>
+      <td><span class="pill"><i class="dot" style="background:${GROUP_COLOR[p.g]}"></i>${esc(p.t)}</span></td>
+      <td>${esc(p.b)}</td>
+      <td>${esc(p.o)}</td>
+      <td class="n">${p.d === null ? '<span class="na">—</span>' : fmt(p.d)}</td>
+      <td class="n">${p.y === null ? "—" : p.y}</td>
+      <td class="n">${p.oil === null ? '<span class="na">not reported</span>' : fmt(p.oil)}</td>
+      <td class="n">${p.gas === null ? '<span class="na">not reported</span>' : fmt(p.gas)}</td>
+      <td class="n">${p.oii === null ? '<span class="na">—</span>' : p.oii.toFixed(1)}</td>
+    </tr>`).join("");
+  document.querySelectorAll(".th").forEach((th) => {
+    if (th.dataset.sort === k) th.dataset.dir = sortDir; else delete th.dataset.dir;
+  });
+}
+
+/* ------------------------------------------------------------------- render */
+function render() {
+  TIPS = [];
+  const d = filtered();
+
+  document.querySelectorAll(".chip").forEach((c) => {
+    c.setAttribute("aria-pressed", String(state[c.dataset.filter] === c.dataset.value));
+  });
+
+  renderStats(d);
+  $("#chart-hero").innerHTML = heroChart(d);
+  $("#chart-cohort").innerHTML = cohortChart(d);
+  $("#chart-evolution").innerHTML = evolutionChart(d);
+  $("#chart-map").innerHTML = mapChart(d);
+  $("#chart-basins").innerHTML = basinsChart(d);
+  $("#chart-op-count").innerHTML = opCountChart(d);
+  $("#chart-op-cap").innerHTML = opCapChart(d);
+  $("#chart-topoil").innerHTML = topOilChart(d);
+  $("#chart-oii").innerHTML = oiiChart(d);
+  $("#chart-depthcap").innerHTML = scatterChart(d, {
+    xKey: "d", yKey: "oil", xMax: 2400, yMax: 280000,
+    xLabel: "Water depth (m)", yLabel: "Oil capacity (bbl/d)", label: "Oil capacity against water depth",
+  });
+  $("#chart-cluster").innerHTML = scatterChart(d, {
+    xKey: "y", yKey: "d", xMin: 1964, xMax: 2028, yMax: 2400, invertY: true,
+    xLabel: "Start-up year", yLabel: "Depth (m)", colorBy: "cluster", label: "Statistical groups on depth and start-up year",
+  });
+  renderTable(d);
+  fitLabels();
+}
+
+/* Trim any category label that does not fit its column, measured for real. */
+function fitLabels() {
+  document.querySelectorAll(".cat-label[data-maxw]").forEach((el) => {
+    const max = +el.dataset.maxw;
+    const full = el.textContent;
+    if (el.getComputedTextLength() <= max) return;
+    let lo = 1, hi = full.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      el.textContent = full.slice(0, mid).trimEnd() + "…";
+      if (el.getComputedTextLength() <= max) lo = mid; else hi = mid - 1;
+    }
+    el.textContent = full.slice(0, lo).trimEnd() + "…";
+    el.setAttribute("title", full);
+  });
+}
+
+/* ------------------------------------------------------------------ tooltip */
+const tip = $("#tip");
+document.addEventListener("pointerover", (e) => {
+  const el = e.target.closest("[data-tip]");
+  if (!el) return;
+  tip.innerHTML = TIPS[+el.dataset.tip] || "";
+  tip.style.opacity = "1";
+});
+document.addEventListener("pointermove", (e) => {
+  if (tip.style.opacity !== "1") return;
+  tip.style.left = e.clientX + "px";
+  tip.style.top = Math.max(e.clientY - 6, 70) + "px";
+});
+document.addEventListener("pointerout", (e) => {
+  if (e.target.closest("[data-tip]")) tip.style.opacity = "0";
+});
+
+document.querySelectorAll(".th").forEach((th) => {
+  th.onclick = () => {
+    const k = th.dataset.sort;
+    if (state.sortKey === k) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+    else { state.sortKey = k; state.sortDir = typeof PLATFORMS[0][k] === "string" ? "asc" : "desc"; }
+    renderTable(filtered());
+  };
+});
+
+renderFilters();
+render();
+
+
+</script>
