@@ -1,0 +1,6 @@
+basin,installations,median_depth_m,mean_depth_m,max_depth_m,median_startup_year,units_with_oil_capacity,total_oil_capacity_bpd,median_oil_capacity_bpd,units_with_gas_capacity,total_gas_capacity_km3d,median_gas_capacity_km3d
+Campos,40,670.0,708.0,1795.0,2008.5,29,3629692.0,140000.0,29,102666.0,3792.0
+Santos,33,2070.0,1942.1,2288.0,2018.0,33,5037922.0,161000.0,33,380371.0,6091.0
+Potiguar,3,17.0,21.3,30.0,1999.0,0,,,0,,
+Espírito Santo,2,726.5,726.5,1386.0,2006.5,1,100637.0,100637.0,1,3500.0,3500.0
+Camamu,1,37.0,37.0,37.0,2007.0,0,,,1,6.0,6.0

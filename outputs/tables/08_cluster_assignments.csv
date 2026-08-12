@@ -1,0 +1,63 @@
+installation,basin,operator_short,platform_type,water_depth_m,startup_year,oil_capacity_bpd,gas_capacity_km3d,cluster,cluster_name,silhouette
+FPSO ALEXANDRE DE GUSMÃO,Santos,Petrobras,FPSO,1890.0,2025.0,180000.0,12000.0,0,"Recent deepwater, large capacity",0.5799754580039281
+FPSO ALMIRANTE BARROSO,Santos,Petrobras,FPSO,1900.0,2023.0,173640.0,6291.0,0,"Recent deepwater, large capacity",0.61466654435661
+FPSO ALMIRANTE TAMANDARE,Santos,Petrobras,FPSO,1985.0,2025.0,270000.0,12000.0,0,"Recent deepwater, large capacity",0.3742145113587436
+FPSO BACALHAU,Santos,Equinor,FPSO,2100.0,2025.0,220000.0,15000.0,0,"Recent deepwater, large capacity",0.5224101729838772
+FPSO CARIOCA,Santos,Petrobras,FPSO,2140.0,2021.0,180000.0,6091.0,0,"Recent deepwater, large capacity",0.662176416725567
+FPSO CIDADE DE ANGRA DOS REIS,Santos,Petrobras,FPSO,2140.0,2010.0,100637.0,5000.0,0,"Recent deepwater, large capacity",0.2067693959449828
+FPSO CIDADE DE CARAGUATATUBA - CCG (MV-27),Santos,TotalEnergies,FPSO,2140.0,2016.0,120764.0,4739.0,0,"Recent deepwater, large capacity",0.4423968570870784
+FPSO CIDADE DE ILHABELA,Santos,Petrobras,FPSO,2140.0,2014.0,150000.0,6000.0,0,"Recent deepwater, large capacity",0.5812510408413546
+FPSO CIDADE DE ITAGUAÍ,Santos,Petrobras,FPSO,2240.0,2015.0,150955.0,8000.0,0,"Recent deepwater, large capacity",0.6106259844596112
+FPSO CIDADE DE MANGARATIBA,Santos,Petrobras,FPSO,2200.0,2014.0,150955.0,8000.0,0,"Recent deepwater, large capacity",0.5900985557152549
+FPSO CIDADE DE MARICÁ,Santos,Petrobras,FPSO,2120.0,2016.0,150000.0,6000.0,0,"Recent deepwater, large capacity",0.6225213293144928
+FPSO CIDADE DE PARATY,Santos,Petrobras,FPSO,2120.0,2012.0,120139.0,5000.0,0,"Recent deepwater, large capacity",0.3657157205601194
+FPSO CIDADE DE SAQUAREMA,Santos,Petrobras,FPSO,2120.0,2016.0,150000.0,6000.0,0,"Recent deepwater, large capacity",0.6225213293144928
+FPSO CIDADE DE SÃO PAULO,Santos,Petrobras,FPSO,2140.0,2013.0,120000.0,5000.0,0,"Recent deepwater, large capacity",0.3928839720990911
+FPSO GUANABARA,Santos,Petrobras,FPSO,1930.0,2021.0,190000.0,12000.0,0,"Recent deepwater, large capacity",0.606242956693684
+FPSO MARECHAL DUQUE DE CAXIAS,Santos,Petrobras,FPSO,2070.0,2024.0,200000.0,13500.0,0,"Recent deepwater, large capacity",0.5844435996512946
+FPSO SEPETIBA,Santos,Petrobras,FPSO,2000.0,2023.0,225100.0,15000.0,0,"Recent deepwater, large capacity",0.5033498465874331
+PETROBRAS 55,Campos,Petrobras,Semi-submersible,1795.0,2014.0,180000.0,4000.0,0,"Recent deepwater, large capacity",0.4765855449893865
+PETROBRAS 58,Campos,Petrobras,FPSO,1399.0,2014.0,180018.0,6000.0,0,"Recent deepwater, large capacity",0.1798638819028738
+PETROBRAS 62,Campos,Petrobras,FPSO,1580.0,2014.0,180000.0,6000.0,0,"Recent deepwater, large capacity",0.34095014108555016
+PETROBRAS 66,Santos,Petrobras,FPSO,2150.0,2017.0,150955.0,6000.0,0,"Recent deepwater, large capacity",0.6398315957324084
+PETROBRAS 67,Santos,Petrobras,FPSO,2130.0,2018.0,150950.0,6000.0,0,"Recent deepwater, large capacity",0.643208803476625
+PETROBRAS 68,Santos,Petrobras,FPSO,2280.0,2018.0,163000.0,6000.0,0,"Recent deepwater, large capacity",0.6608753668475822
+PETROBRAS 69,Santos,Petrobras,FPSO,2170.0,2018.0,173000.0,6000.0,0,"Recent deepwater, large capacity",0.6705164023232698
+PETROBRAS 70,Santos,Petrobras,FPSO,2288.0,2020.0,161000.0,6000.0,0,"Recent deepwater, large capacity",0.6568421323198869
+PETROBRAS 71,Santos,Petrobras,FPSO,2010.0,2023.0,150955.0,6000.0,0,"Recent deepwater, large capacity",0.5910566920943998
+PETROBRAS 74,Santos,Petrobras,FPSO,1950.0,2018.0,169000.0,7000.0,0,"Recent deepwater, large capacity",0.64660933377628
+PETROBRAS 75,Santos,Petrobras,FPSO,2015.0,2018.0,169000.0,7000.0,0,"Recent deepwater, large capacity",0.665929003819058
+PETROBRAS 76,Santos,Petrobras,FPSO,2025.0,2018.0,169000.0,7000.0,0,"Recent deepwater, large capacity",0.6678671919815067
+PETROBRAS 77,Santos,Petrobras,FPSO,1980.0,2019.0,169000.0,7000.0,0,"Recent deepwater, large capacity",0.661470049122793
+PETROBRAS 78,Santos,Petrobras,FPSO,2030.0,2025.0,180000.0,7200.0,0,"Recent deepwater, large capacity",0.6155047960366281
+PETROBRAS 79,Santos,Petrobras,FPSO,1770.0,2026.0,180000.0,7200.0,0,"Recent deepwater, large capacity",0.5338859409129936
+FPSO PEREGRINO,Campos,PRIO Tigris,FPSO,98.0,2011.0,18239.0,364.0,1,Older shallow-water units,0.004030370638790762
+PLATAFORMA 65,Campos,Trident Energy,Semi-submersible,120.0,1966.0,33320.0,49.0,1,Older shallow-water units,0.5291064080673262
+PLATAFORMA DE ENCHOVA,Campos,Trident Energy,Fixed (Jacket),116.0,1983.0,98121.0,3895.0,1,Older shallow-water units,0.4504502982590885
+PLATAFORMA DE GAROUPA,Campos,Petrobras,Fixed (Jacket),120.0,1984.0,57080.0,3000.0,1,Older shallow-water units,0.6133372443573638
+PLATAFORMA DE PAMPO 1,Campos,Trident Energy,Fixed (Jacket),115.0,1984.0,14300.0,144.0,1,Older shallow-water units,0.6306779120611061
+PLATAFORMA DE PARGO 1A,Campos,Perenco,Fixed (Jacket),101.0,1988.0,30000.0,170.0,1,Older shallow-water units,0.6136358362045977
+PLATAFORMA DE MEXILHÃO,Santos,Petrobras,Fixed (Jacket),172.0,2011.0,19554.0,150000.0,2,Gas-weighted (single unit),0.0
+FPSO ANITA GARIBALDI,Campos,Petrobras,FPSO,670.0,2023.0,80000.0,6622.0,3,Mid-generation deepwater,0.2634161115629934
+FPSO ANNA NERY,Campos,Petrobras,FPSO,927.0,2023.0,70000.0,3792.0,3,Mid-generation deepwater,0.22947226388865918
+FPSO ATLANTA,Santos,Brava,FPSO,1550.0,2024.0,50000.0,350.0,3,Mid-generation deepwater,0.058399273153458116
+FPSO BRAVO,Campos,PRIO Bravo,FPSO,105.0,2013.0,100000.0,1500.0,3,Mid-generation deepwater,0.28949292412621863
+FPSO CIDADE DE ANCHIETA,Campos,Petrobras,FPSO,1221.0,2012.0,100000.0,3500.0,3,Mid-generation deepwater,0.2645912177597729
+FPSO CIDADE DE CAMPOS DOS GOYTACAZES,Campos,Petrobras,FPSO,765.0,2018.0,150000.0,3300.0,3,Mid-generation deepwater,0.2229894643083177
+FPSO CIDADE DE ITAJAÍ,Santos,Karoon,FPSO,275.0,2013.0,80000.0,2000.0,3,Mid-generation deepwater,0.26219520438209803
+FPSO CIDADE DE VITÓRIA,Espírito Santo,BW Energy,FPSO,1386.0,2007.0,100637.0,3500.0,3,Mid-generation deepwater,0.23195090261757761
+FPSO ESPIRITO SANTO,Campos,Shell,FPSO,1780.0,2009.0,100000.0,177.0,3,Mid-generation deepwater,-0.023645036989004217
+FPSO FORTE,Campos,PRIO Forte,FPSO,1230.0,2006.0,180000.0,6000.0,3,Mid-generation deepwater,0.1560317688793326
+FPSO MARIA QUITÉRIA,Campos,Petrobras,FPSO,1385.0,2024.0,100000.0,5000.0,3,Mid-generation deepwater,-0.0264812270413346
+FPSO PIONEIRO DE LIBRA,Santos,Petrobras,FPSO,1920.0,2017.0,50318.0,4000.0,3,Mid-generation deepwater,-0.022889968930981535
+PETROBRAS 25,Campos,Petrobras,Semi-submersible,570.0,1996.0,120768.0,3250.0,3,Mid-generation deepwater,0.08531516072584715
+PETROBRAS 31,Campos,Petrobras,FPSO,325.0,1998.0,200000.0,2900.0,3,Mid-generation deepwater,0.2736098860675624
+PETROBRAS 40,Campos,Petrobras,Semi-submersible,1080.0,2001.0,202846.0,6000.0,3,Mid-generation deepwater,0.16656736722363946
+PETROBRAS 43,Campos,Petrobras,FPSO,800.0,2004.0,174000.0,6000.0,3,Mid-generation deepwater,0.32000995010764266
+PETROBRAS 48,Campos,Petrobras,FPSO,1032.0,2005.0,150000.0,6000.0,3,Mid-generation deepwater,0.32319329871058455
+PETROBRAS 51,Campos,Petrobras,Semi-submersible,1260.0,2009.0,180000.0,6000.0,3,Mid-generation deepwater,0.07303363803225832
+PETROBRAS 53,Campos,Petrobras,FPSO,1068.0,2008.0,180000.0,6000.0,3,Mid-generation deepwater,0.20585841254903392
+PETROBRAS 54,Campos,Petrobras,FPSO,1400.0,2007.0,190000.0,4000.0,3,Mid-generation deepwater,-0.01945668407323868
+PETROBRAS 56,Campos,Petrobras,Semi-submersible,1645.0,2011.0,141000.0,6000.0,3,Mid-generation deepwater,-0.20453956474963936
+PETROBRAS 57,Campos,Petrobras,FPSO,1258.0,2010.0,180000.0,2000.0,3,Mid-generation deepwater,0.05624816788592452
+PLATAFORMA 3R-3,Campos,3R Petroleum,FPSO,1165.0,2013.0,140000.0,1000.0,3,Mid-generation deepwater,0.19647441207714597

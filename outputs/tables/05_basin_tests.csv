@@ -1,0 +1,5 @@
+variable,group_a,n_a,median_a,group_b,n_b,median_b,mannwhitney_u,p_value
+water_depth_m,Campos,39,670.0,Santos,33,2070.0,52.0,0.0
+startup_year,Campos,40,2008.5,Santos,33,2018.0,155.0,0.0
+oil_capacity_bpd,Campos,29,140000.0,Santos,33,161000.0,374.5,0.1431
+gas_capacity_km3d,Campos,29,3792.0,Santos,33,6091.0,150.5,0.0

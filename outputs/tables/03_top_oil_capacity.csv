@@ -1,0 +1,16 @@
+installation,basin,operator_short,platform_type,water_depth_m,oil_capacity_bpd
+FPSO ALMIRANTE TAMANDARE,Santos,Petrobras,FPSO,1985.0,270000.0
+FPSO SEPETIBA,Santos,Petrobras,FPSO,2000.0,225100.0
+FPSO BACALHAU,Santos,Equinor,FPSO,2100.0,220000.0
+PETROBRAS 40,Campos,Petrobras,Semi-submersible,1080.0,202846.0
+FPSO MARECHAL DUQUE DE CAXIAS,Santos,Petrobras,FPSO,2070.0,200000.0
+PETROBRAS 31,Campos,Petrobras,FPSO,325.0,200000.0
+FPSO GUANABARA,Santos,Petrobras,FPSO,1930.0,190000.0
+PETROBRAS 54,Campos,Petrobras,FPSO,1400.0,190000.0
+PETROBRAS 58,Campos,Petrobras,FPSO,1399.0,180018.0
+FPSO ALEXANDRE DE GUSMÃO,Santos,Petrobras,FPSO,1890.0,180000.0
+FPSO CARIOCA,Santos,Petrobras,FPSO,2140.0,180000.0
+FPSO FORTE,Campos,PRIO Forte,FPSO,1230.0,180000.0
+PETROBRAS 51,Campos,Petrobras,Semi-submersible,1260.0,180000.0
+PETROBRAS 53,Campos,Petrobras,FPSO,1068.0,180000.0
+PETROBRAS 55,Campos,Petrobras,Semi-submersible,1795.0,180000.0

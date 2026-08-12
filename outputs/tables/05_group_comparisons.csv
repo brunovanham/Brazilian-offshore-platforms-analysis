@@ -1,0 +1,5 @@
+variable,group_a,n_a,median_a,group_b,n_b,median_b,mannwhitney_u,p_value
+water_depth_m,FPSO,51,1930.0,Fixed,19,87.0,953.0,0.0
+water_depth_m,FPSO,51,1930.0,Semi-submersible,7,1080.0,281.0,0.0149
+oil_capacity_bpd,FPSO,52,150955.0,Fixed,5,30000.0,249.0,0.0008
+oil_capacity_bpd,FPSO,52,150955.0,Semi-submersible,6,160500.0,149.0,0.8677

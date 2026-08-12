@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2fbab2dd076936eb8f8785c31e0dec2a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style="position:fixed;bottom:26px;left:14px;z-index:9999;background:#fcfcfb;border:1px solid #e5e4e0;border-radius:8px;padding:10px 13px;font-family:system-ui,sans-serif;font-size:12px;color:#0b0b0b"><b style="display:block;margin-bottom:5px">Platform group</b><div style="margin:2px 0"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#2a78d6;margin-right:7px"></span>FPSO</div><div style="margin:2px 0"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#eb6834;margin-right:7px"></span>Fixed</div><div style="margin:2px 0"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#1baf7a;margin-right:7px"></span>Semi-submersible</div><div style="margin:2px 0"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#4a3aa7;margin-right:7px"></span>TLP</div><div style="color:#7c7b76;margin-top:6px">Marker size = oil capacity</div></div>
+    
+            <div class="folium-map" id="map_2fbab2dd076936eb8f8785c31e0dec2a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2fbab2dd076936eb8f8785c31e0dec2a = L.map(
+                "map_2fbab2dd076936eb8f8785c31e0dec2a",
+                {
+                    center: [-22.664374202405064, -41.21971003886077],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_aaa5845aa972bee8f4c1eb04395cdd97 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_aaa5845aa972bee8f4c1eb04395cdd97.addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+            var circle_marker_11a30eefb754a5ec5e61205c15301476 = L.circleMarker(
+                [-24.55964917, -42.18826083],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_5b9097ba9251943216582691c2c52e07 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d5d6656b08349e2f7af4fe62bbf47f2a = $(`<div id="html_d5d6656b08349e2f7af4fe62bbf47f2a" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO ALEXANDRE DE GUSMÃO</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_MERO / MERO<br>         Operator: Petrobras<br>         Water depth: 1,890 m<br>         Start-up year: 2,025<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 12,000 thousand m3/d         </div></div>`)[0];
+                popup_5b9097ba9251943216582691c2c52e07.setContent(html_d5d6656b08349e2f7af4fe62bbf47f2a);
+            
+        
+
+        circle_marker_11a30eefb754a5ec5e61205c15301476.bindPopup(popup_5b9097ba9251943216582691c2c52e07)
+        ;
+
+        
+    
+    
+            circle_marker_11a30eefb754a5ec5e61205c15301476.bindTooltip(
+                `<div>
+                     FPSO ALEXANDRE DE GUSMÃO - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_118817f1480c72d438febfcf52fdea4e = L.circleMarker(
+                [-24.5925325, -42.56725167],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.074222222222222, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_fda29feb35a28544dd604203742d13f9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f845f08b5015aaf51d9f1b8de84021cd = $(`<div id="html_f845f08b5015aaf51d9f1b8de84021cd" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO ALMIRANTE BARROSO</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 1,900 m<br>         Start-up year: 2,023<br>         Oil capacity: 173,640 bbl/d<br>         Gas capacity: 6,291 thousand m3/d         </div></div>`)[0];
+                popup_fda29feb35a28544dd604203742d13f9.setContent(html_f845f08b5015aaf51d9f1b8de84021cd);
+            
+        
+
+        circle_marker_118817f1480c72d438febfcf52fdea4e.bindPopup(popup_fda29feb35a28544dd604203742d13f9)
+        ;
+
+        
+    
+    
+            circle_marker_118817f1480c72d438febfcf52fdea4e.bindTooltip(
+                `<div>
+                     FPSO ALMIRANTE BARROSO - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae5c952f6d01fef06c788d8301fb70cc = L.circleMarker(
+                [-24.74358333, -42.51331944],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_c7d03109e8426ba9133d80afa62c9b07 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5967a9a46029bd5fe3316574d4b79800 = $(`<div id="html_5967a9a46029bd5fe3316574d4b79800" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO ALMIRANTE TAMANDARE</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 1,985 m<br>         Start-up year: 2,025<br>         Oil capacity: 270,000 bbl/d<br>         Gas capacity: 12,000 thousand m3/d         </div></div>`)[0];
+                popup_c7d03109e8426ba9133d80afa62c9b07.setContent(html_5967a9a46029bd5fe3316574d4b79800);
+            
+        
+
+        circle_marker_ae5c952f6d01fef06c788d8301fb70cc.bindPopup(popup_c7d03109e8426ba9133d80afa62c9b07)
+        ;
+
+        
+    
+    
+            circle_marker_ae5c952f6d01fef06c788d8301fb70cc.bindTooltip(
+                `<div>
+                     FPSO ALMIRANTE TAMANDARE - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c575edf75cdf73f5a7d90c8ecac2302 = L.circleMarker(
+                [-22.39583639, -40.10831417],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.25925925925926, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_c75e8db14adb4367134af41c3be21bad = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_eb5c6e5bdada41e56dafe44fb21826a4 = $(`<div id="html_eb5c6e5bdada41e56dafe44fb21826a4" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO ANITA GARIBALDI</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: ESPADIM / MARLIM / MARLIM SUL / VOADOR<br>         Operator: Petrobras<br>         Water depth: 670 m<br>         Start-up year: 2,023<br>         Oil capacity: 80,000 bbl/d<br>         Gas capacity: 6,622 thousand m3/d         </div></div>`)[0];
+                popup_c75e8db14adb4367134af41c3be21bad.setContent(html_eb5c6e5bdada41e56dafe44fb21826a4);
+            
+        
+
+        circle_marker_9c575edf75cdf73f5a7d90c8ecac2302.bindPopup(popup_c75e8db14adb4367134af41c3be21bad)
+        ;
+
+        
+    
+    
+            circle_marker_9c575edf75cdf73f5a7d90c8ecac2302.bindTooltip(
+                `<div>
+                     FPSO ANITA GARIBALDI - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_070c827c79c7f19b82adb63efeba8911 = L.circleMarker(
+                [-22.46391639, -40.05731667],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.851851851851851, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_2445665cce66d849be9b27e23c9657d9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a36edd806f2b3590aa46160db6a2619a = $(`<div id="html_a36edd806f2b3590aa46160db6a2619a" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO ANNA NERY</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: MARLIM / MARLIM SUL<br>         Operator: Petrobras<br>         Water depth: 927 m<br>         Start-up year: 2,023<br>         Oil capacity: 70,000 bbl/d<br>         Gas capacity: 3,792 thousand m3/d         </div></div>`)[0];
+                popup_2445665cce66d849be9b27e23c9657d9.setContent(html_a36edd806f2b3590aa46160db6a2619a);
+            
+        
+
+        circle_marker_070c827c79c7f19b82adb63efeba8911.bindPopup(popup_2445665cce66d849be9b27e23c9657d9)
+        ;
+
+        
+    
+    
+            circle_marker_070c827c79c7f19b82adb63efeba8911.bindTooltip(
+                `<div>
+                     FPSO ANNA NERY - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e7f5ddbaf442235da1e719c6b4d6611 = L.circleMarker(
+                [-24.09909722, -41.88699167],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.037037037037037, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_3ade7c1268d6ba8121ff1ed775664e04 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c70e9c13136f9b1c84cca32e6f2f9852 = $(`<div id="html_c70e9c13136f9b1c84cca32e6f2f9852" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO ATLANTA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: ATLANTA<br>         Operator: Brava<br>         Water depth: 1,550 m<br>         Start-up year: 2,024<br>         Oil capacity: 50,000 bbl/d<br>         Gas capacity: 350 thousand m3/d         </div></div>`)[0];
+                popup_3ade7c1268d6ba8121ff1ed775664e04.setContent(html_c70e9c13136f9b1c84cca32e6f2f9852);
+            
+        
+
+        circle_marker_5e7f5ddbaf442235da1e719c6b4d6611.bindPopup(popup_3ade7c1268d6ba8121ff1ed775664e04)
+        ;
+
+        
+    
+    
+            circle_marker_5e7f5ddbaf442235da1e719c6b4d6611.bindTooltip(
+                `<div>
+                     FPSO ATLANTA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_90d382c7b0421871e4d2d5a2010c491c = L.circleMarker(
+                [-25.47606333, -43.93906806],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.962962962962964, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_7c71873d89925c7f8cc7a27d1d389a6d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2ad2fb9ea6b554fd7525d9da18e4b1e4 = $(`<div id="html_2ad2fb9ea6b554fd7525d9da18e4b1e4" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO BACALHAU</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BACALHAU / BACALHAU NORTE<br>         Operator: Equinor<br>         Water depth: 2,100 m<br>         Start-up year: 2,025<br>         Oil capacity: 220,000 bbl/d<br>         Gas capacity: 15,000 thousand m3/d         </div></div>`)[0];
+                popup_7c71873d89925c7f8cc7a27d1d389a6d.setContent(html_2ad2fb9ea6b554fd7525d9da18e4b1e4);
+            
+        
+
+        circle_marker_90d382c7b0421871e4d2d5a2010c491c.bindPopup(popup_7c71873d89925c7f8cc7a27d1d389a6d)
+        ;
+
+        
+    
+    
+            circle_marker_90d382c7b0421871e4d2d5a2010c491c.bindTooltip(
+                `<div>
+                     FPSO BACALHAU - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56423e072bd26ec478bb61f8901e85e2 = L.circleMarker(
+                [-23.13582222, -41.07353056],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.074074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_67d14112aea12819604cc1db4310605b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_af1679fab9878fe2268a15b05d978b1c = $(`<div id="html_af1679fab9878fe2268a15b05d978b1c" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO BRAVO</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: TUBARÃO MARTELO<br>         Operator: PRIO Bravo<br>         Water depth: 105 m<br>         Start-up year: 2,013<br>         Oil capacity: 100,000 bbl/d<br>         Gas capacity: 1,500 thousand m3/d         </div></div>`)[0];
+                popup_67d14112aea12819604cc1db4310605b.setContent(html_af1679fab9878fe2268a15b05d978b1c);
+            
+        
+
+        circle_marker_56423e072bd26ec478bb61f8901e85e2.bindPopup(popup_67d14112aea12819604cc1db4310605b)
+        ;
+
+        
+    
+    
+            circle_marker_56423e072bd26ec478bb61f8901e85e2.bindTooltip(
+                `<div>
+                     FPSO BRAVO - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e1faea264bb02b111709fba72bc3363 = L.circleMarker(
+                [-25.22704306, -42.5702525],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_036737d02841eed60bd22afe55a9813a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_05092b35205418c80c57f7c999eba2cb = $(`<div id="html_05092b35205418c80c57f7c999eba2cb" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CARIOCA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: SÉPIA / SÉPIA LESTE / SÉPIA_ECO<br>         Operator: Petrobras<br>         Water depth: 2,140 m<br>         Start-up year: 2,021<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 6,091 thousand m3/d         </div></div>`)[0];
+                popup_036737d02841eed60bd22afe55a9813a.setContent(html_05092b35205418c80c57f7c999eba2cb);
+            
+        
+
+        circle_marker_4e1faea264bb02b111709fba72bc3363.bindPopup(popup_036737d02841eed60bd22afe55a9813a)
+        ;
+
+        
+    
+    
+            circle_marker_4e1faea264bb02b111709fba72bc3363.bindTooltip(
+                `<div>
+                     FPSO CARIOCA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_687bbe169c2fe433e962bb75a7204e98 = L.circleMarker(
+                [-21.33756667, -40.05720278],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.074074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_09b225c7f69b80063eef48584b841644 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_76b81407c17cc644df8e74b5f0955f69 = $(`<div id="html_76b81407c17cc644df8e74b5f0955f69" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE ANCHIETA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: AnC_Jubarte_Nordeste / AnC_Jubarte_Sudoeste / ARGONAUTA / JUBARTE<br>         Operator: Petrobras<br>         Water depth: 1,221 m<br>         Start-up year: 2,012<br>         Oil capacity: 100,000 bbl/d<br>         Gas capacity: 3,500 thousand m3/d         </div></div>`)[0];
+                popup_09b225c7f69b80063eef48584b841644.setContent(html_76b81407c17cc644df8e74b5f0955f69);
+            
+        
+
+        circle_marker_687bbe169c2fe433e962bb75a7204e98.bindPopup(popup_09b225c7f69b80063eef48584b841644)
+        ;
+
+        
+    
+    
+            circle_marker_687bbe169c2fe433e962bb75a7204e98.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE ANCHIETA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e64cbf87d08348f2f8091d03292be5b = L.circleMarker(
+                [-25.54481667, -42.84021389],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.100025925925927, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_42c2008f1f5b2ee5ad49d9e069be44fa = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cc38580a932b0d55aa0d80a131bd6c1f = $(`<div id="html_cc38580a932b0d55aa0d80a131bd6c1f" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE ANGRA DOS REIS</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_TUPI / SUL DE TUPI / TUPI<br>         Operator: Petrobras<br>         Water depth: 2,140 m<br>         Start-up year: 2,010<br>         Oil capacity: 100,637 bbl/d<br>         Gas capacity: 5,000 thousand m3/d         </div></div>`)[0];
+                popup_42c2008f1f5b2ee5ad49d9e069be44fa.setContent(html_cc38580a932b0d55aa0d80a131bd6c1f);
+            
+        
+
+        circle_marker_8e64cbf87d08348f2f8091d03292be5b.bindPopup(popup_42c2008f1f5b2ee5ad49d9e069be44fa)
+        ;
+
+        
+    
+    
+            circle_marker_8e64cbf87d08348f2f8091d03292be5b.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE ANGRA DOS REIS - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a697f5a87aee7b725a8371b5e60a4a1 = L.circleMarker(
+                [-22.95337917, -40.72554611],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.11111111111111, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_a4ff1a0c76eb210e41facdfe5b1ce671 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_88055bb9191d063bb45623ad67137b12 = $(`<div id="html_88055bb9191d063bb45623ad67137b12" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE CAMPOS DOS GOYTACAZES</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: ESPADARTE / TARTARUGA VERDE / TARTARUGA VERDE SUDOESTE<br>         Operator: Petrobras<br>         Water depth: 765 m<br>         Start-up year: 2,018<br>         Oil capacity: 150,000 bbl/d<br>         Gas capacity: 3,300 thousand m3/d         </div></div>`)[0];
+                popup_a4ff1a0c76eb210e41facdfe5b1ce671.setContent(html_88055bb9191d063bb45623ad67137b12);
+            
+        
+
+        circle_marker_3a697f5a87aee7b725a8371b5e60a4a1.bindPopup(popup_a4ff1a0c76eb210e41facdfe5b1ce671)
+        ;
+
+        
+    
+    
+            circle_marker_3a697f5a87aee7b725a8371b5e60a4a1.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE CAMPOS DOS GOYTACAZES - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37d68e8fe72aed3b68dc6053c45f2d2e = L.circleMarker(
+                [-25.51872556, -43.46654667],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.920014814814815, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_30f98cc9efca0475702ab28e51745f61 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_aef3f7ffb516fa3ea780c4f738c99459 = $(`<div id="html_aef3f7ffb516fa3ea780c4f738c99459" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE CARAGUATATUBA - CCG (MV-27)</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: LAPA<br>         Operator: TotalEnergies<br>         Water depth: 2,140 m<br>         Start-up year: 2,016<br>         Oil capacity: 120,764 bbl/d<br>         Gas capacity: 4,739 thousand m3/d         </div></div>`)[0];
+                popup_30f98cc9efca0475702ab28e51745f61.setContent(html_aef3f7ffb516fa3ea780c4f738c99459);
+            
+        
+
+        circle_marker_37d68e8fe72aed3b68dc6053c45f2d2e.bindPopup(popup_30f98cc9efca0475702ab28e51745f61)
+        ;
+
+        
+    
+    
+            circle_marker_37d68e8fe72aed3b68dc6053c45f2d2e.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE CARAGUATATUBA - CCG (MV-27) - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a8bf3d438f6d99a9acbef458cffef75 = L.circleMarker(
+                [-25.67280556, -43.20619167],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.11111111111111, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_13715af410df07052cb6d4ef6e9a00dc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_36e69498295427f14c3ad3693e7bf300 = $(`<div id="html_36e69498295427f14c3ad3693e7bf300" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE ILHABELA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: NORDESTE DE SAPINHOÁ / NOROESTE DE SAPINHOÁ / SAPINHOÁ / SUDOESTE DE SAPINHOÁ<br>         Operator: Petrobras<br>         Water depth: 2,140 m<br>         Start-up year: 2,014<br>         Oil capacity: 150,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_13715af410df07052cb6d4ef6e9a00dc.setContent(html_36e69498295427f14c3ad3693e7bf300);
+            
+        
+
+        circle_marker_7a8bf3d438f6d99a9acbef458cffef75.bindPopup(popup_13715af410df07052cb6d4ef6e9a00dc)
+        ;
+
+        
+    
+    
+            circle_marker_7a8bf3d438f6d99a9acbef458cffef75.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE ILHABELA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e500490c3c2aeada6b52bf2a13c43d1a = L.circleMarker(
+                [-25.14156917, -42.94469694],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.150018518518518, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_9a9acf0febacb406fa6ba9bba2b63e27 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f3cbec9789ad26acb343e7da44e7d161 = $(`<div id="html_f3cbec9789ad26acb343e7da44e7d161" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE ITAGUAÍ</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: TUPI<br>         Operator: Petrobras<br>         Water depth: 2,240 m<br>         Start-up year: 2,015<br>         Oil capacity: 150,955 bbl/d<br>         Gas capacity: 8,000 thousand m3/d         </div></div>`)[0];
+                popup_9a9acf0febacb406fa6ba9bba2b63e27.setContent(html_f3cbec9789ad26acb343e7da44e7d161);
+            
+        
+
+        circle_marker_e500490c3c2aeada6b52bf2a13c43d1a.bindPopup(popup_9a9acf0febacb406fa6ba9bba2b63e27)
+        ;
+
+        
+    
+    
+            circle_marker_e500490c3c2aeada6b52bf2a13c43d1a.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE ITAGUAÍ - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eaca743cd22b188d23b6e0fab07dc3e = L.circleMarker(
+                [-26.46462444, -46.53012444],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.25925925925926, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_5d23d7925eb27847276b3f4f363f682c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3fa3e3672b68ec99c84bb85c8ee51203 = $(`<div id="html_3fa3e3672b68ec99c84bb85c8ee51203" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE ITAJAÍ</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BAÚNA<br>         Operator: Karoon<br>         Water depth: 275 m<br>         Start-up year: 2,013<br>         Oil capacity: 80,000 bbl/d<br>         Gas capacity: 2,000 thousand m3/d         </div></div>`)[0];
+                popup_5d23d7925eb27847276b3f4f363f682c.setContent(html_3fa3e3672b68ec99c84bb85c8ee51203);
+            
+        
+
+        circle_marker_3eaca743cd22b188d23b6e0fab07dc3e.bindPopup(popup_5d23d7925eb27847276b3f4f363f682c)
+        ;
+
+        
+    
+    
+            circle_marker_3eaca743cd22b188d23b6e0fab07dc3e.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE ITAJAÍ - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58efb26bb8ed58b690702cc9a2e94923 = L.circleMarker(
+                [-25.20407778, -42.87856389],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.150018518518518, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_ac39e57eba73b7d087de70762a349e40 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_908fe8b4e99e8245aaa92b75759bdcdd = $(`<div id="html_908fe8b4e99e8245aaa92b75759bdcdd" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE MANGARATIBA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: TUPI<br>         Operator: Petrobras<br>         Water depth: 2,200 m<br>         Start-up year: 2,014<br>         Oil capacity: 150,955 bbl/d<br>         Gas capacity: 8,000 thousand m3/d         </div></div>`)[0];
+                popup_ac39e57eba73b7d087de70762a349e40.setContent(html_908fe8b4e99e8245aaa92b75759bdcdd);
+            
+        
+
+        circle_marker_58efb26bb8ed58b690702cc9a2e94923.bindPopup(popup_ac39e57eba73b7d087de70762a349e40)
+        ;
+
+        
+    
+    
+            circle_marker_58efb26bb8ed58b690702cc9a2e94923.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE MANGARATIBA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc2c6e29c195a7b5b9687bd35def03fa = L.circleMarker(
+                [-25.44884861, -42.75307194],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.11111111111111, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_ce40bae1335e6c8000e72e4c34f00f39 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_aa5bd18bd4a6ec24ce0cf35f38a72d19 = $(`<div id="html_aa5bd18bd4a6ec24ce0cf35f38a72d19" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE MARICÁ</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_TUPI / SUL DE TUPI / TUPI<br>         Operator: Petrobras<br>         Water depth: 2,120 m<br>         Start-up year: 2,016<br>         Oil capacity: 150,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_ce40bae1335e6c8000e72e4c34f00f39.setContent(html_aa5bd18bd4a6ec24ce0cf35f38a72d19);
+            
+        
+
+        circle_marker_dc2c6e29c195a7b5b9687bd35def03fa.bindPopup(popup_ce40bae1335e6c8000e72e4c34f00f39)
+        ;
+
+        
+    
+    
+            circle_marker_dc2c6e29c195a7b5b9687bd35def03fa.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE MARICÁ - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b75890c6645c536c698e1781c8d50d4 = L.circleMarker(
+                [-25.39437222, -42.76180278],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.894551851851851, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_165b30ef04925bf071bb153faad46199 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6915045c28c7eb3430e1271289610351 = $(`<div id="html_6915045c28c7eb3430e1271289610351" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE PARATY</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_TUPI / SUL DE TUPI / TUPI<br>         Operator: Petrobras<br>         Water depth: 2,120 m<br>         Start-up year: 2,012<br>         Oil capacity: 120,139 bbl/d<br>         Gas capacity: 5,000 thousand m3/d         </div></div>`)[0];
+                popup_165b30ef04925bf071bb153faad46199.setContent(html_6915045c28c7eb3430e1271289610351);
+            
+        
+
+        circle_marker_3b75890c6645c536c698e1781c8d50d4.bindPopup(popup_165b30ef04925bf071bb153faad46199)
+        ;
+
+        
+    
+    
+            circle_marker_3b75890c6645c536c698e1781c8d50d4.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE PARATY - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d6b618f680c3d303f761bce966be24a = L.circleMarker(
+                [-25.4912675, -42.78126306],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.11111111111111, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_3c183394883273015d81cbb6a2066c27 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c2b1bef53d7418ebf8ef21539d3b0480 = $(`<div id="html_c2b1bef53d7418ebf8ef21539d3b0480" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE SAQUAREMA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_TUPI / SUL DE TUPI / TUPI<br>         Operator: Petrobras<br>         Water depth: 2,120 m<br>         Start-up year: 2,016<br>         Oil capacity: 150,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_3c183394883273015d81cbb6a2066c27.setContent(html_c2b1bef53d7418ebf8ef21539d3b0480);
+            
+        
+
+        circle_marker_6d6b618f680c3d303f761bce966be24a.bindPopup(popup_3c183394883273015d81cbb6a2066c27)
+        ;
+
+        
+    
+    
+            circle_marker_6d6b618f680c3d303f761bce966be24a.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE SAQUAREMA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd7fddaa185534066d5ec6dbd28e99c6 = L.circleMarker(
+                [-25.79933417, -43.26283917],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.88888888888889, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_6912483f5b08ed42c5a14c86652f30ca = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d8d856dda359d7a1a94a440a016eb963 = $(`<div id="html_d8d856dda359d7a1a94a440a016eb963" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE SÃO PAULO</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: NORDESTE DE SAPINHOÁ / NOROESTE DE SAPINHOÁ / SAPINHOÁ / SUDOESTE DE SAPINHOÁ<br>         Operator: Petrobras<br>         Water depth: 2,140 m<br>         Start-up year: 2,013<br>         Oil capacity: 120,000 bbl/d<br>         Gas capacity: 5,000 thousand m3/d         </div></div>`)[0];
+                popup_6912483f5b08ed42c5a14c86652f30ca.setContent(html_d8d856dda359d7a1a94a440a016eb963);
+            
+        
+
+        circle_marker_dd7fddaa185534066d5ec6dbd28e99c6.bindPopup(popup_6912483f5b08ed42c5a14c86652f30ca)
+        ;
+
+        
+    
+    
+            circle_marker_dd7fddaa185534066d5ec6dbd28e99c6.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE SÃO PAULO - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_69a7bd76afdd7be7eae9d5c0a1e9ed50 = L.circleMarker(
+                [-20.04277778, -39.52555556],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.100025925925927, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_893c7583069f51806a1e4568a6f6db90 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2d38feb459041e58036f3bdffd59f4cd = $(`<div id="html_2d38feb459041e58036f3bdffd59f4cd" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO CIDADE DE VITÓRIA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Espírito Santo<br>         Field: GOLFINHO<br>         Operator: BW Energy<br>         Water depth: 1,386 m<br>         Start-up year: 2,007<br>         Oil capacity: 100,637 bbl/d<br>         Gas capacity: 3,500 thousand m3/d         </div></div>`)[0];
+                popup_893c7583069f51806a1e4568a6f6db90.setContent(html_2d38feb459041e58036f3bdffd59f4cd);
+            
+        
+
+        circle_marker_69a7bd76afdd7be7eae9d5c0a1e9ed50.bindPopup(popup_893c7583069f51806a1e4568a6f6db90)
+        ;
+
+        
+    
+    
+            circle_marker_69a7bd76afdd7be7eae9d5c0a1e9ed50.bindTooltip(
+                `<div>
+                     FPSO CIDADE DE VITÓRIA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0f8f39eedf93f0fd0c7fbcc4c25d426 = L.circleMarker(
+                [-21.20857056, -39.74271472],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.074074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_e7f0f280edd98c5f2127a9597ccd50cc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9a6cde078944bb53f02322cb01b38140 = $(`<div id="html_9a6cde078944bb53f02322cb01b38140" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO ESPIRITO SANTO</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: ABALONE / AnC_ARGONAUTA_ME1 / ARGONAUTA / OSTRA<br>         Operator: Shell<br>         Water depth: 1,780 m<br>         Start-up year: 2,009<br>         Oil capacity: 100,000 bbl/d<br>         Gas capacity: 177 thousand m3/d         </div></div>`)[0];
+                popup_e7f0f280edd98c5f2127a9597ccd50cc.setContent(html_9a6cde078944bb53f02322cb01b38140);
+            
+        
+
+        circle_marker_b0f8f39eedf93f0fd0c7fbcc4c25d426.bindPopup(popup_e7f0f280edd98c5f2127a9597ccd50cc)
+        ;
+
+        
+    
+    
+            circle_marker_b0f8f39eedf93f0fd0c7fbcc4c25d426.bindTooltip(
+                `<div>
+                     FPSO ESPIRITO SANTO - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad09e214e15eeeb685a0521ba8645cd7 = L.circleMarker(
+                [-22.08638778, -39.82799861],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_ded8cbf804df587349d139e4dbcf9d3b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_07052a7507234a5d6e9ceef002025563 = $(`<div id="html_07052a7507234a5d6e9ceef002025563" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO FORTE</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: ALBACORA / ALBACORA LESTE<br>         Operator: PRIO Forte<br>         Water depth: 1,230 m<br>         Start-up year: 2,006<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_ded8cbf804df587349d139e4dbcf9d3b.setContent(html_07052a7507234a5d6e9ceef002025563);
+            
+        
+
+        circle_marker_ad09e214e15eeeb685a0521ba8645cd7.bindPopup(popup_ded8cbf804df587349d139e4dbcf9d3b)
+        ;
+
+        
+    
+    
+            circle_marker_ad09e214e15eeeb685a0521ba8645cd7.bindTooltip(
+                `<div>
+                     FPSO FORTE - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_79eaac4b97a89d7b2cbd970dfbfd91d9 = L.circleMarker(
+                [-21.88333333, -39.85138889],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.074074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_9de3f7c6112defe756c37a61ffb043b5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_eea180bfca61039461fb02f42d7c9600 = $(`<div id="html_eea180bfca61039461fb02f42d7c9600" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO FRADE</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: FRADE / WAHOO<br>         Operator: PRIO Forte<br>         Water depth: not reported<br>         Start-up year: 2,009<br>         Oil capacity: 100,000 bbl/d<br>         Gas capacity: 3 thousand m3/d         </div></div>`)[0];
+                popup_9de3f7c6112defe756c37a61ffb043b5.setContent(html_eea180bfca61039461fb02f42d7c9600);
+            
+        
+
+        circle_marker_79eaac4b97a89d7b2cbd970dfbfd91d9.bindPopup(popup_9de3f7c6112defe756c37a61ffb043b5)
+        ;
+
+        
+    
+    
+            circle_marker_79eaac4b97a89d7b2cbd970dfbfd91d9.bindTooltip(
+                `<div>
+                     FPSO FRADE - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38dddc7acc074a76ad8aaed18747b96d = L.circleMarker(
+                [-24.58365556, -42.25626667],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.74074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_56f2934d0569e2ade935dd9f425741f3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_669a3f8aa7357010a6d55e1a6f230b43 = $(`<div id="html_669a3f8aa7357010a6d55e1a6f230b43" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO GUANABARA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_MERO / MERO<br>         Operator: Petrobras<br>         Water depth: 1,930 m<br>         Start-up year: 2,021<br>         Oil capacity: 190,000 bbl/d<br>         Gas capacity: 12,000 thousand m3/d         </div></div>`)[0];
+                popup_56f2934d0569e2ade935dd9f425741f3.setContent(html_669a3f8aa7357010a6d55e1a6f230b43);
+            
+        
+
+        circle_marker_38dddc7acc074a76ad8aaed18747b96d.bindPopup(popup_56f2934d0569e2ade935dd9f425741f3)
+        ;
+
+        
+    
+    
+            circle_marker_38dddc7acc074a76ad8aaed18747b96d.bindTooltip(
+                `<div>
+                     FPSO GUANABARA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbd0bc056076389857689f763a1bd6f1 = L.circleMarker(
+                [-24.68622167, -42.29323194],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.148148148148149, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_a68aaae99b011cf105db9c599441c960 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2d3ae5af151b69e3c56570fa990dcbcd = $(`<div id="html_2d3ae5af151b69e3c56570fa990dcbcd" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO MARECHAL DUQUE DE CAXIAS</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_MERO / MERO<br>         Operator: Petrobras<br>         Water depth: 2,070 m<br>         Start-up year: 2,024<br>         Oil capacity: 200,000 bbl/d<br>         Gas capacity: 13,500 thousand m3/d         </div></div>`)[0];
+                popup_a68aaae99b011cf105db9c599441c960.setContent(html_2d3ae5af151b69e3c56570fa990dcbcd);
+            
+        
+
+        circle_marker_cbd0bc056076389857689f763a1bd6f1.bindPopup(popup_a68aaae99b011cf105db9c599441c960)
+        ;
+
+        
+    
+    
+            circle_marker_cbd0bc056076389857689f763a1bd6f1.bindTooltip(
+                `<div>
+                     FPSO MARECHAL DUQUE DE CAXIAS - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07f444dbb84ff8b5ecd52a49dfd4cc44 = L.circleMarker(
+                [-21.27003889, -39.99762222],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.074074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_e379aa36344b8ce9c7fddd9f3a712a25 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_81366c61298e3fc2bac41ae4bdcab4d4 = $(`<div id="html_81366c61298e3fc2bac41ae4bdcab4d4" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO MARIA QUITÉRIA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: AnC_Jubarte_Nordeste / AnC_Jubarte_Sudoeste / ARGONAUTA / JUBARTE<br>         Operator: Petrobras<br>         Water depth: 1,385 m<br>         Start-up year: 2,024<br>         Oil capacity: 100,000 bbl/d<br>         Gas capacity: 5,000 thousand m3/d         </div></div>`)[0];
+                popup_e379aa36344b8ce9c7fddd9f3a712a25.setContent(html_81366c61298e3fc2bac41ae4bdcab4d4);
+            
+        
+
+        circle_marker_07f444dbb84ff8b5ecd52a49dfd4cc44.bindPopup(popup_e379aa36344b8ce9c7fddd9f3a712a25)
+        ;
+
+        
+    
+    
+            circle_marker_07f444dbb84ff8b5ecd52a49dfd4cc44.bindTooltip(
+                `<div>
+                     FPSO MARIA QUITÉRIA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1b9b069f8230572a0457b174abf9db2 = L.circleMarker(
+                [-23.31725556, -41.25740278],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.74307037037037, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_79a0404c0e1a6182201905486d62e9e6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5d0ddcc308e5dd9b4c4a2022365a95e7 = $(`<div id="html_5d0ddcc308e5dd9b4c4a2022365a95e7" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO PEREGRINO</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: PEREGRINO<br>         Operator: PRIO Tigris<br>         Water depth: 98 m<br>         Start-up year: 2,011<br>         Oil capacity: 18,239 bbl/d<br>         Gas capacity: 364 thousand m3/d         </div></div>`)[0];
+                popup_79a0404c0e1a6182201905486d62e9e6.setContent(html_5d0ddcc308e5dd9b4c4a2022365a95e7);
+            
+        
+
+        circle_marker_e1b9b069f8230572a0457b174abf9db2.bindPopup(popup_79a0404c0e1a6182201905486d62e9e6)
+        ;
+
+        
+    
+    
+            circle_marker_e1b9b069f8230572a0457b174abf9db2.bindTooltip(
+                `<div>
+                     FPSO PEREGRINO - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55c9715d2404d9bd0685f509e8ac1b01 = L.circleMarker(
+                [-24.54004972, -42.13184361],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.049992592592593, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_fc87a511fe7ff0bf313a6e0c10ed00ad = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f80f6a3b66745458af58c3c478c0223f = $(`<div id="html_f80f6a3b66745458af58c3c478c0223f" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO PIONEIRO DE LIBRA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_MERO / MERO<br>         Operator: Petrobras<br>         Water depth: 1,920 m<br>         Start-up year: 2,017<br>         Oil capacity: 50,318 bbl/d<br>         Gas capacity: 4,000 thousand m3/d         </div></div>`)[0];
+                popup_fc87a511fe7ff0bf313a6e0c10ed00ad.setContent(html_f80f6a3b66745458af58c3c478c0223f);
+            
+        
+
+        circle_marker_55c9715d2404d9bd0685f509e8ac1b01.bindPopup(popup_fc87a511fe7ff0bf313a6e0c10ed00ad)
+        ;
+
+        
+    
+    
+            circle_marker_55c9715d2404d9bd0685f509e8ac1b01.bindTooltip(
+                `<div>
+                     FPSO PIONEIRO DE LIBRA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f58cb78f57c4cbf1c1a5790d0cf681d2 = L.circleMarker(
+                [-24.63081444, -42.26445806],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.17074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_b45ff0e39d8f014b80cf7ccd5acfe1ba = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_24e45273c836e2a91a48ce634bccba75 = $(`<div id="html_24e45273c836e2a91a48ce634bccba75" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>FPSO SEPETIBA</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_MERO / MERO<br>         Operator: Petrobras<br>         Water depth: 2,000 m<br>         Start-up year: 2,023<br>         Oil capacity: 225,100 bbl/d<br>         Gas capacity: 15,000 thousand m3/d         </div></div>`)[0];
+                popup_b45ff0e39d8f014b80cf7ccd5acfe1ba.setContent(html_24e45273c836e2a91a48ce634bccba75);
+            
+        
+
+        circle_marker_f58cb78f57c4cbf1c1a5790d0cf681d2.bindPopup(popup_b45ff0e39d8f014b80cf7ccd5acfe1ba)
+        ;
+
+        
+    
+    
+            circle_marker_f58cb78f57c4cbf1c1a5790d0cf681d2.bindTooltip(
+                `<div>
+                     FPSO SEPETIBA - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ba2418f973b951db867d71bf770abbf = L.circleMarker(
+                [-23.33383889, -41.29797222],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_80d6e433b831ee55f8b9e9b3c25165a2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1949ce1c3cc4c808f4edf88b7e77151d = $(`<div id="html_1949ce1c3cc4c808f4edf88b7e77151d" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PEREGRINO A</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: PEREGRINO<br>         Operator: PRIO Tigris<br>         Water depth: 105 m<br>         Start-up year: 2,011<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_80d6e433b831ee55f8b9e9b3c25165a2.setContent(html_1949ce1c3cc4c808f4edf88b7e77151d);
+            
+        
+
+        circle_marker_3ba2418f973b951db867d71bf770abbf.bindPopup(popup_80d6e433b831ee55f8b9e9b3c25165a2)
+        ;
+
+        
+    
+    
+            circle_marker_3ba2418f973b951db867d71bf770abbf.bindTooltip(
+                `<div>
+                     PEREGRINO A - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eedb4b750973c5d696f9cf1c9dd02c91 = L.circleMarker(
+                [-23.29541667, -41.20739167],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_b663fd318fcf9c0400891ddebe634d15 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c506699bc808e625cacc177257626cf6 = $(`<div id="html_c506699bc808e625cacc177257626cf6" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PEREGRINO B</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: PEREGRINO<br>         Operator: PRIO Tigris<br>         Water depth: 121 m<br>         Start-up year: 2,011<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_b663fd318fcf9c0400891ddebe634d15.setContent(html_c506699bc808e625cacc177257626cf6);
+            
+        
+
+        circle_marker_eedb4b750973c5d696f9cf1c9dd02c91.bindPopup(popup_b663fd318fcf9c0400891ddebe634d15)
+        ;
+
+        
+    
+    
+            circle_marker_eedb4b750973c5d696f9cf1c9dd02c91.bindTooltip(
+                `<div>
+                     PEREGRINO B - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa742f8a0efa86e6514e7c1adf3f0c02 = L.circleMarker(
+                [-23.34819333, -41.40877444],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_79020798e5ac6c0bf22ccb06b29454d6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5f9331a3fa1e8910cd65ca4a06d1d2f2 = $(`<div id="html_5f9331a3fa1e8910cd65ca4a06d1d2f2" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PEREGRINO C</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: PEREGRINO / PITANGOLA<br>         Operator: PRIO Tigris<br>         Water depth: 121 m<br>         Start-up year: 2,021<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_79020798e5ac6c0bf22ccb06b29454d6.setContent(html_5f9331a3fa1e8910cd65ca4a06d1d2f2);
+            
+        
+
+        circle_marker_aa742f8a0efa86e6514e7c1adf3f0c02.bindPopup(popup_79020798e5ac6c0bf22ccb06b29454d6)
+        ;
+
+        
+    
+    
+            circle_marker_aa742f8a0efa86e6514e7c1adf3f0c02.bindTooltip(
+                `<div>
+                     PEREGRINO C - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b53b822a5cb809df2bb97e016669225 = L.circleMarker(
+                [-22.10946389, -39.91692611],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1baf7a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.920177777777777, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_a7105447d5eba0a00aef3980ffda98cf = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bf2d5a8e3c81c7d8fa2d5479aedfcef3 = $(`<div id="html_bf2d5a8e3c81c7d8fa2d5479aedfcef3" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 25</b><br>         <span style="color:#52514e">Semi-submersible</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: ALBACORA<br>         Operator: Petrobras<br>         Water depth: 570 m<br>         Start-up year: 1,996<br>         Oil capacity: 120,768 bbl/d<br>         Gas capacity: 3,250 thousand m3/d         </div></div>`)[0];
+                popup_a7105447d5eba0a00aef3980ffda98cf.setContent(html_bf2d5a8e3c81c7d8fa2d5479aedfcef3);
+            
+        
+
+        circle_marker_7b53b822a5cb809df2bb97e016669225.bindPopup(popup_a7105447d5eba0a00aef3980ffda98cf)
+        ;
+
+        
+    
+    
+            circle_marker_7b53b822a5cb809df2bb97e016669225.bindTooltip(
+                `<div>
+                     PETROBRAS 25 - Semi-submersible
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86557a0bea8ae1227582d7bef7819d75 = L.circleMarker(
+                [-22.13018944, -39.96660056],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.148148148148149, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_337ca4c146a648abb6095816137b0261 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_859294f7fbc3b97d4367aaad084a610b = $(`<div id="html_859294f7fbc3b97d4367aaad084a610b" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 31</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: ALBACORA / AnC_Forno<br>         Operator: Petrobras<br>         Water depth: 325 m<br>         Start-up year: 1,998<br>         Oil capacity: 200,000 bbl/d<br>         Gas capacity: 2,900 thousand m3/d         </div></div>`)[0];
+                popup_337ca4c146a648abb6095816137b0261.setContent(html_859294f7fbc3b97d4367aaad084a610b);
+            
+        
+
+        circle_marker_86557a0bea8ae1227582d7bef7819d75.bindPopup(popup_337ca4c146a648abb6095816137b0261)
+        ;
+
+        
+    
+    
+            circle_marker_86557a0bea8ae1227582d7bef7819d75.bindTooltip(
+                `<div>
+                     PETROBRAS 31 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_364f9c27c70d085d1b88d3c1559159e6 = L.circleMarker(
+                [-22.54742194, -40.06744306],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1baf7a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.264096296296296, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_696ef3f9d8a1bf2d9232e5df758fec02 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_42ad0671096f43e1a1b4eb524d28d9a3 = $(`<div id="html_42ad0671096f43e1a1b4eb524d28d9a3" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 40</b><br>         <span style="color:#52514e">Semi-submersible</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: MARLIM / MARLIM LESTE / MARLIM SUL<br>         Operator: Petrobras<br>         Water depth: 1,080 m<br>         Start-up year: 2,001<br>         Oil capacity: 202,846 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_696ef3f9d8a1bf2d9232e5df758fec02.setContent(html_42ad0671096f43e1a1b4eb524d28d9a3);
+            
+        
+
+        circle_marker_364f9c27c70d085d1b88d3c1559159e6.bindPopup(popup_696ef3f9d8a1bf2d9232e5df758fec02)
+        ;
+
+        
+    
+    
+            circle_marker_364f9c27c70d085d1b88d3c1559159e6.bindTooltip(
+                `<div>
+                     PETROBRAS 40 - Semi-submersible
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34087b0177176ef3461887f9b362bbe9 = L.circleMarker(
+                [-22.55011, -40.25944889],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.088888888888889, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_7c58b6f2a0f8cd26e0ba1789eae42085 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a26f3bed46924995f446158944b6fec0 = $(`<div id="html_a26f3bed46924995f446158944b6fec0" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 43</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: BARRACUDA / CARATINGA<br>         Operator: Petrobras<br>         Water depth: 800 m<br>         Start-up year: 2,004<br>         Oil capacity: 174,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_7c58b6f2a0f8cd26e0ba1789eae42085.setContent(html_a26f3bed46924995f446158944b6fec0);
+            
+        
+
+        circle_marker_34087b0177176ef3461887f9b362bbe9.bindPopup(popup_7c58b6f2a0f8cd26e0ba1789eae42085)
+        ;
+
+        
+    
+    
+            circle_marker_34087b0177176ef3461887f9b362bbe9.bindTooltip(
+                `<div>
+                     PETROBRAS 43 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8969f16f9d38a3ace0ff6e4b170cbd79 = L.circleMarker(
+                [-22.66388389, -40.24018889],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.11111111111111, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_550ed00848cc74a5af108dd99ef83c3d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_62da88083b03fc05c2d419f934d99ebe = $(`<div id="html_62da88083b03fc05c2d419f934d99ebe" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 48</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: BARRACUDA / CARATINGA<br>         Operator: Petrobras<br>         Water depth: 1,032 m<br>         Start-up year: 2,005<br>         Oil capacity: 150,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_550ed00848cc74a5af108dd99ef83c3d.setContent(html_62da88083b03fc05c2d419f934d99ebe);
+            
+        
+
+        circle_marker_8969f16f9d38a3ace0ff6e4b170cbd79.bindPopup(popup_550ed00848cc74a5af108dd99ef83c3d)
+        ;
+
+        
+    
+    
+            circle_marker_8969f16f9d38a3ace0ff6e4b170cbd79.bindTooltip(
+                `<div>
+                     PETROBRAS 48 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbac30266d22dd5de0914bee2c38bab2 = L.circleMarker(
+                [-22.63440278, -40.09363722],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1baf7a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_4652be8ac729c9fc12e8662393fb28f6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9060bbf8ff732b2178a32d18c5fef346 = $(`<div id="html_9060bbf8ff732b2178a32d18c5fef346" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 51</b><br>         <span style="color:#52514e">Semi-submersible</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: MARLIM SUL<br>         Operator: Petrobras<br>         Water depth: 1,260 m<br>         Start-up year: 2,009<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_4652be8ac729c9fc12e8662393fb28f6.setContent(html_9060bbf8ff732b2178a32d18c5fef346);
+            
+        
+
+        circle_marker_cbac30266d22dd5de0914bee2c38bab2.bindPopup(popup_4652be8ac729c9fc12e8662393fb28f6)
+        ;
+
+        
+    
+    
+            circle_marker_cbac30266d22dd5de0914bee2c38bab2.bindTooltip(
+                `<div>
+                     PETROBRAS 51 - Semi-submersible
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_654d246d1747457e86f32f8ab4b3878a = L.circleMarker(
+                [-22.42401667, -39.95766667],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_7690c2321ac39876c0ac507e6a984bf0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f24eed848ffb6b77248ee73d9f980adc = $(`<div id="html_f24eed848ffb6b77248ee73d9f980adc" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 53</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: MARLIM LESTE<br>         Operator: Petrobras<br>         Water depth: 1,068 m<br>         Start-up year: 2,008<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_7690c2321ac39876c0ac507e6a984bf0.setContent(html_f24eed848ffb6b77248ee73d9f980adc);
+            
+        
+
+        circle_marker_654d246d1747457e86f32f8ab4b3878a.bindPopup(popup_7690c2321ac39876c0ac507e6a984bf0)
+        ;
+
+        
+    
+    
+            circle_marker_654d246d1747457e86f32f8ab4b3878a.bindTooltip(
+                `<div>
+                     PETROBRAS 53 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45056617ca65e7dde4d99f9e3bae7d60 = L.circleMarker(
+                [-21.96911389, -39.82530278],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.74074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_9d89e486a13717a9e1c21ed0f44b25cb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_235edb16bad98c741e1402bcb379f4b9 = $(`<div id="html_235edb16bad98c741e1402bcb379f4b9" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 54</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: RONCADOR<br>         Operator: Petrobras<br>         Water depth: 1,400 m<br>         Start-up year: 2,007<br>         Oil capacity: 190,000 bbl/d<br>         Gas capacity: 4,000 thousand m3/d         </div></div>`)[0];
+                popup_9d89e486a13717a9e1c21ed0f44b25cb.setContent(html_235edb16bad98c741e1402bcb379f4b9);
+            
+        
+
+        circle_marker_45056617ca65e7dde4d99f9e3bae7d60.bindPopup(popup_9d89e486a13717a9e1c21ed0f44b25cb)
+        ;
+
+        
+    
+    
+            circle_marker_45056617ca65e7dde4d99f9e3bae7d60.bindTooltip(
+                `<div>
+                     PETROBRAS 54 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dad906f0b193b111bf506bd6c36d14de = L.circleMarker(
+                [-21.99321972, -39.73953889],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1baf7a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_883e080750c68b43a437f30cd2a40a70 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_67fddde5a48dacd0ab60db6624b325d1 = $(`<div id="html_67fddde5a48dacd0ab60db6624b325d1" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 55</b><br>         <span style="color:#52514e">Semi-submersible</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: RONCADOR<br>         Operator: Petrobras<br>         Water depth: 1,795 m<br>         Start-up year: 2,014<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 4,000 thousand m3/d         </div></div>`)[0];
+                popup_883e080750c68b43a437f30cd2a40a70.setContent(html_67fddde5a48dacd0ab60db6624b325d1);
+            
+        
+
+        circle_marker_dad906f0b193b111bf506bd6c36d14de.bindPopup(popup_883e080750c68b43a437f30cd2a40a70)
+        ;
+
+        
+    
+    
+            circle_marker_dad906f0b193b111bf506bd6c36d14de.bindTooltip(
+                `<div>
+                     PETROBRAS 55 - Semi-submersible
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c107452a19101598576b8ff8c4fbd4c5 = L.circleMarker(
+                [-22.62404167, -39.98948333],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1baf7a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.744444444444444, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_c925aa9afbd7eac6efd891b45beecb42 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_85f8dd293041a875d37b1487baa9eae1 = $(`<div id="html_85f8dd293041a875d37b1487baa9eae1" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 56</b><br>         <span style="color:#52514e">Semi-submersible</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: MARLIM SUL<br>         Operator: Petrobras<br>         Water depth: 1,645 m<br>         Start-up year: 2,011<br>         Oil capacity: 141,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_c925aa9afbd7eac6efd891b45beecb42.setContent(html_85f8dd293041a875d37b1487baa9eae1);
+            
+        
+
+        circle_marker_c107452a19101598576b8ff8c4fbd4c5.bindPopup(popup_c925aa9afbd7eac6efd891b45beecb42)
+        ;
+
+        
+    
+    
+            circle_marker_c107452a19101598576b8ff8c4fbd4c5.bindTooltip(
+                `<div>
+                     PETROBRAS 56 - Semi-submersible
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6634b446c51263f31f0a035e0a8814ed = L.circleMarker(
+                [-21.24001111, -40.04807778],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_b0f9c30b7c12a372c77ada4946df098c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f622c3adbf93f6b9c8068d845cbcccfd = $(`<div id="html_f622c3adbf93f6b9c8068d845cbcccfd" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 57</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: JUBARTE<br>         Operator: Petrobras<br>         Water depth: 1,258 m<br>         Start-up year: 2,010<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 2,000 thousand m3/d         </div></div>`)[0];
+                popup_b0f9c30b7c12a372c77ada4946df098c.setContent(html_f622c3adbf93f6b9c8068d845cbcccfd);
+            
+        
+
+        circle_marker_6634b446c51263f31f0a035e0a8814ed.bindPopup(popup_b0f9c30b7c12a372c77ada4946df098c)
+        ;
+
+        
+    
+    
+            circle_marker_6634b446c51263f31f0a035e0a8814ed.bindTooltip(
+                `<div>
+                     PETROBRAS 57 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_482a1ae863a92459ab936635e3f3294d = L.circleMarker(
+                [-21.21508417, -39.99736472],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.334066666666667, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_16ed5eaf1f057fc0104b5fe48c4349fc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5996e8d4ae49af270639c1ee522e0377 = $(`<div id="html_5996e8d4ae49af270639c1ee522e0377" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 58</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: AnC_Jubarte_Nordeste / AnC_Jubarte_Sudoeste / ARGONAUTA / BALEIA ANÃ / JUBARTE<br>         Operator: Petrobras<br>         Water depth: 1,399 m<br>         Start-up year: 2,014<br>         Oil capacity: 180,018 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_16ed5eaf1f057fc0104b5fe48c4349fc.setContent(html_5996e8d4ae49af270639c1ee522e0377);
+            
+        
+
+        circle_marker_482a1ae863a92459ab936635e3f3294d.bindPopup(popup_16ed5eaf1f057fc0104b5fe48c4349fc)
+        ;
+
+        
+    
+    
+            circle_marker_482a1ae863a92459ab936635e3f3294d.bindTooltip(
+                `<div>
+                     PETROBRAS 58 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82f357122be5ab83ca3195f20f6828ff = L.circleMarker(
+                [-21.94083333, -39.78611111],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_d3d697ea3da11564b6b3ce7d8b832f22 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2c5429eb9bcbba2b11187f30390052f8 = $(`<div id="html_2c5429eb9bcbba2b11187f30390052f8" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 62</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: RONCADOR<br>         Operator: Petrobras<br>         Water depth: 1,580 m<br>         Start-up year: 2,014<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_d3d697ea3da11564b6b3ce7d8b832f22.setContent(html_2c5429eb9bcbba2b11187f30390052f8);
+            
+        
+
+        circle_marker_82f357122be5ab83ca3195f20f6828ff.bindPopup(popup_d3d697ea3da11564b6b3ce7d8b832f22)
+        ;
+
+        
+    
+    
+            circle_marker_82f357122be5ab83ca3195f20f6828ff.bindTooltip(
+                `<div>
+                     PETROBRAS 62 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56fab5dcad723f1e73c115afb7b26608 = L.circleMarker(
+                [-25.60281861, -42.8206575],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.150018518518518, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_86115aa07671e1f9aa8ddb54bc7dbac1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fe54b82272d602da8d72d25e2dead274 = $(`<div id="html_fe54b82272d602da8d72d25e2dead274" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 66</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_TUPI / SUL DE TUPI / TUPI<br>         Operator: Petrobras<br>         Water depth: 2,150 m<br>         Start-up year: 2,017<br>         Oil capacity: 150,955 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_86115aa07671e1f9aa8ddb54bc7dbac1.setContent(html_fe54b82272d602da8d72d25e2dead274);
+            
+        
+
+        circle_marker_56fab5dcad723f1e73c115afb7b26608.bindPopup(popup_86115aa07671e1f9aa8ddb54bc7dbac1)
+        ;
+
+        
+    
+    
+            circle_marker_56fab5dcad723f1e73c115afb7b26608.bindTooltip(
+                `<div>
+                     PETROBRAS 66 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91a59c721852748f6ae3cc2e32ead750 = L.circleMarker(
+                [-25.32987139, -42.6926575],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.149814814814814, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_cf32897a07f0f014d632e8ffbf68c7fc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ae7a233a1ad385ae54002cc95b8e033e = $(`<div id="html_ae7a233a1ad385ae54002cc95b8e033e" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 67</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_TUPI / SUL DE TUPI / TUPI<br>         Operator: Petrobras<br>         Water depth: 2,130 m<br>         Start-up year: 2,018<br>         Oil capacity: 150,950 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_cf32897a07f0f014d632e8ffbf68c7fc.setContent(html_ae7a233a1ad385ae54002cc95b8e033e);
+            
+        
+
+        circle_marker_91a59c721852748f6ae3cc2e32ead750.bindPopup(popup_cf32897a07f0f014d632e8ffbf68c7fc)
+        ;
+
+        
+    
+    
+            circle_marker_91a59c721852748f6ae3cc2e32ead750.bindTooltip(
+                `<div>
+                     PETROBRAS 67 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a834c4e5cf7cb1c504f1342a775be6e = L.circleMarker(
+                [-25.02295278, -42.66778889],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.64074074074074, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_c4324ba079a2a04dc84c81a6d146c8f8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0867a12762ded2f6fc7e0bacd6e0bcbe = $(`<div id="html_0867a12762ded2f6fc7e0bacd6e0bcbe" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 68</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BERBIGÃO / NORTE DE BERBIGÃO / SUL DE BERBIGÃO<br>         Operator: Petrobras<br>         Water depth: 2,280 m<br>         Start-up year: 2,018<br>         Oil capacity: 163,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_c4324ba079a2a04dc84c81a6d146c8f8.setContent(html_0867a12762ded2f6fc7e0bacd6e0bcbe);
+            
+        
+
+        circle_marker_4a834c4e5cf7cb1c504f1342a775be6e.bindPopup(popup_c4324ba079a2a04dc84c81a6d146c8f8)
+        ;
+
+        
+    
+    
+            circle_marker_4a834c4e5cf7cb1c504f1342a775be6e.bindTooltip(
+                `<div>
+                     PETROBRAS 68 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1efcbbad4d353039046287d731aacf68 = L.circleMarker(
+                [-25.65792889, -42.85944306],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.048148148148147, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_826ab488171b7b0cef298bfe2abe3942 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f327657f59eda1c3f6eac0a27ef8eb83 = $(`<div id="html_f327657f59eda1c3f6eac0a27ef8eb83" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 69</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_TUPI / SUL DE TUPI / TUPI<br>         Operator: Petrobras<br>         Water depth: 2,170 m<br>         Start-up year: 2,018<br>         Oil capacity: 173,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_826ab488171b7b0cef298bfe2abe3942.setContent(html_f327657f59eda1c3f6eac0a27ef8eb83);
+            
+        
+
+        circle_marker_1efcbbad4d353039046287d731aacf68.bindPopup(popup_826ab488171b7b0cef298bfe2abe3942)
+        ;
+
+        
+    
+    
+            circle_marker_1efcbbad4d353039046287d731aacf68.bindTooltip(
+                `<div>
+                     PETROBRAS 69 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4578ba7065ed3963f6a7254aaa2e52ec = L.circleMarker(
+                [-24.95207056, -42.46838],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.55925925925926, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_66cd27f7076f5df2813183037cc9d4a1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c2168c183dfbc2a6b2df07c0fcc7eb51 = $(`<div id="html_c2168c183dfbc2a6b2df07c0fcc7eb51" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 70</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: AnC_NORTE_ATAPU / ATAPU / ATAPU_ECO / OESTE DE ATAPU<br>         Operator: Petrobras<br>         Water depth: 2,288 m<br>         Start-up year: 2,020<br>         Oil capacity: 161,000 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_66cd27f7076f5df2813183037cc9d4a1.setContent(html_c2168c183dfbc2a6b2df07c0fcc7eb51);
+            
+        
+
+        circle_marker_4578ba7065ed3963f6a7254aaa2e52ec.bindPopup(popup_66cd27f7076f5df2813183037cc9d4a1)
+        ;
+
+        
+    
+    
+            circle_marker_4578ba7065ed3963f6a7254aaa2e52ec.bindTooltip(
+                `<div>
+                     PETROBRAS 70 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ccb325f6a226750290b4680db47b16e9 = L.circleMarker(
+                [-24.777175, -42.72058333],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.150018518518518, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_40fc9ba9212a8789de6d6413fbf76437 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_64d6d813a69c0d25b77186a144baa28e = $(`<div id="html_64d6d813a69c0d25b77186a144baa28e" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 71</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: ITAPU / ITAPU_ECO<br>         Operator: Petrobras<br>         Water depth: 2,010 m<br>         Start-up year: 2,023<br>         Oil capacity: 150,955 bbl/d<br>         Gas capacity: 6,000 thousand m3/d         </div></div>`)[0];
+                popup_40fc9ba9212a8789de6d6413fbf76437.setContent(html_64d6d813a69c0d25b77186a144baa28e);
+            
+        
+
+        circle_marker_ccb325f6a226750290b4680db47b16e9.bindPopup(popup_40fc9ba9212a8789de6d6413fbf76437)
+        ;
+
+        
+    
+    
+            circle_marker_ccb325f6a226750290b4680db47b16e9.bindTooltip(
+                `<div>
+                     PETROBRAS 71 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_611b9c0fa9c32643680c0dc8e39666f0 = L.circleMarker(
+                [-24.64806556, -42.51781444],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.885185185185186, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_6b4725ea489579fa9f389e4885695b55 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_834a4255fd08c58525b9a93739c086aa = $(`<div id="html_834a4255fd08c58525b9a93739c086aa" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 74</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 1,950 m<br>         Start-up year: 2,018<br>         Oil capacity: 169,000 bbl/d<br>         Gas capacity: 7,000 thousand m3/d         </div></div>`)[0];
+                popup_6b4725ea489579fa9f389e4885695b55.setContent(html_834a4255fd08c58525b9a93739c086aa);
+            
+        
+
+        circle_marker_611b9c0fa9c32643680c0dc8e39666f0.bindPopup(popup_6b4725ea489579fa9f389e4885695b55)
+        ;
+
+        
+    
+    
+            circle_marker_611b9c0fa9c32643680c0dc8e39666f0.bindTooltip(
+                `<div>
+                     PETROBRAS 74 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7dab3292ccfe4f45f5b1b7093978002 = L.circleMarker(
+                [-24.78901472, -42.50973611],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.885185185185186, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_c7b84408ab520fc4ad4c5d8a1aa38e2f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_689049552de1faed553cdcbe9194afe7 = $(`<div id="html_689049552de1faed553cdcbe9194afe7" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 75</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 2,015 m<br>         Start-up year: 2,018<br>         Oil capacity: 169,000 bbl/d<br>         Gas capacity: 7,000 thousand m3/d         </div></div>`)[0];
+                popup_c7b84408ab520fc4ad4c5d8a1aa38e2f.setContent(html_689049552de1faed553cdcbe9194afe7);
+            
+        
+
+        circle_marker_e7dab3292ccfe4f45f5b1b7093978002.bindPopup(popup_c7b84408ab520fc4ad4c5d8a1aa38e2f)
+        ;
+
+        
+    
+    
+            circle_marker_e7dab3292ccfe4f45f5b1b7093978002.bindTooltip(
+                `<div>
+                     PETROBRAS 75 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbb0cb19f01327064a3556779cf28e7d = L.circleMarker(
+                [-24.68898056, -42.50583056],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.885185185185186, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_a341dc0b358ce8cdfbfaf490928232f9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ede6340b92cfa8e13ae76e40963914ca = $(`<div id="html_ede6340b92cfa8e13ae76e40963914ca" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 76</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 2,025 m<br>         Start-up year: 2,018<br>         Oil capacity: 169,000 bbl/d<br>         Gas capacity: 7,000 thousand m3/d         </div></div>`)[0];
+                popup_a341dc0b358ce8cdfbfaf490928232f9.setContent(html_ede6340b92cfa8e13ae76e40963914ca);
+            
+        
+
+        circle_marker_cbb0cb19f01327064a3556779cf28e7d.bindPopup(popup_a341dc0b358ce8cdfbfaf490928232f9)
+        ;
+
+        
+    
+    
+            circle_marker_cbb0cb19f01327064a3556779cf28e7d.bindTooltip(
+                `<div>
+                     PETROBRAS 76 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8e7f702f146332e14d95849c8908da7 = L.circleMarker(
+                [-24.63649611, -42.41198972],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.885185185185186, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_b9bdaea7094f5ee5df6e3b6ae93a1d8d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_658c0dffa6def949f2353fb6ba562aa0 = $(`<div id="html_658c0dffa6def949f2353fb6ba562aa0" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 77</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 1,980 m<br>         Start-up year: 2,019<br>         Oil capacity: 169,000 bbl/d<br>         Gas capacity: 7,000 thousand m3/d         </div></div>`)[0];
+                popup_b9bdaea7094f5ee5df6e3b6ae93a1d8d.setContent(html_658c0dffa6def949f2353fb6ba562aa0);
+            
+        
+
+        circle_marker_d8e7f702f146332e14d95849c8908da7.bindPopup(popup_b9bdaea7094f5ee5df6e3b6ae93a1d8d)
+        ;
+
+        
+    
+    
+            circle_marker_d8e7f702f146332e14d95849c8908da7.bindTooltip(
+                `<div>
+                     PETROBRAS 77 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2680b52c543206b150911609164257f5 = L.circleMarker(
+                [-24.68023944, -42.38285028],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_41dac5fa1d4a2259e871fc954c2d6da2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_78b0a3ef01299f0786e5138e9340fcc4 = $(`<div id="html_78b0a3ef01299f0786e5138e9340fcc4" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 78</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 2,030 m<br>         Start-up year: 2,025<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 7,200 thousand m3/d         </div></div>`)[0];
+                popup_41dac5fa1d4a2259e871fc954c2d6da2.setContent(html_78b0a3ef01299f0786e5138e9340fcc4);
+            
+        
+
+        circle_marker_2680b52c543206b150911609164257f5.bindPopup(popup_41dac5fa1d4a2259e871fc954c2d6da2)
+        ;
+
+        
+    
+    
+            circle_marker_2680b52c543206b150911609164257f5.bindTooltip(
+                `<div>
+                     PETROBRAS 78 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a6468724759f0d99db35fe589f22f6f = L.circleMarker(
+                [-24.54361417, -42.46951444],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.333333333333332, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_e00f6cfa5bf9ac60d727c04edeede3a9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1992648f950a219982bc1ae13488cdc2 = $(`<div id="html_1992648f950a219982bc1ae13488cdc2" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PETROBRAS 79</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: BÚZIOS / BÚZIOS_ECO / TAMBUATÁ<br>         Operator: Petrobras<br>         Water depth: 1,770 m<br>         Start-up year: 2,026<br>         Oil capacity: 180,000 bbl/d<br>         Gas capacity: 7,200 thousand m3/d         </div></div>`)[0];
+                popup_e00f6cfa5bf9ac60d727c04edeede3a9.setContent(html_1992648f950a219982bc1ae13488cdc2);
+            
+        
+
+        circle_marker_7a6468724759f0d99db35fe589f22f6f.bindPopup(popup_e00f6cfa5bf9ac60d727c04edeede3a9)
+        ;
+
+        
+    
+    
+            circle_marker_7a6468724759f0d99db35fe589f22f6f.bindTooltip(
+                `<div>
+                     PETROBRAS 79 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6702744b16b237669cf10145399d7f0 = L.circleMarker(
+                [-22.67308694, -40.54650556],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1baf7a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_8772212581d5cadd3a7fe1f3e1898d36 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_20e8337721341d836effbbd1d3fc0d6c = $(`<div id="html_20e8337721341d836effbbd1d3fc0d6c" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA 08</b><br>         <span style="color:#52514e">Semi-submersible</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: MARIMBÁ<br>         Operator: Trident Energy<br>         Water depth: 423 m<br>         Start-up year: 1,993<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_8772212581d5cadd3a7fe1f3e1898d36.setContent(html_20e8337721341d836effbbd1d3fc0d6c);
+            
+        
+
+        circle_marker_e6702744b16b237669cf10145399d7f0.bindPopup(popup_8772212581d5cadd3a7fe1f3e1898d36)
+        ;
+
+        
+    
+    
+            circle_marker_e6702744b16b237669cf10145399d7f0.bindTooltip(
+                `<div>
+                     PLATAFORMA 08 - Semi-submersible
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df3e7a98880630763411774b4c683d23 = L.circleMarker(
+                [-19.56278333, -39.25528333],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_a4f0f6abaea329502083bc9a59e07bfe = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f1bda735fd8569fb2585149e4f5fd8c4 = $(`<div id="html_f1bda735fd8569fb2585149e4f5fd8c4" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA 3R-1</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Espírito Santo<br>         Field: PEROÁ<br>         Operator: 3R Petroleum<br>         Water depth: 67 m<br>         Start-up year: 2,006<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_a4f0f6abaea329502083bc9a59e07bfe.setContent(html_f1bda735fd8569fb2585149e4f5fd8c4);
+            
+        
+
+        circle_marker_df3e7a98880630763411774b4c683d23.bindPopup(popup_a4f0f6abaea329502083bc9a59e07bfe)
+        ;
+
+        
+    
+    
+            circle_marker_df3e7a98880630763411774b4c683d23.bindTooltip(
+                `<div>
+                     PLATAFORMA 3R-1 - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_79038a4845eeca70f2f99849633b60e8 = L.circleMarker(
+                [-23.51603889, -41.0612925],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4a3aa7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_7e0a36c6e29bf5ba55f12f301b946121 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c99138fcf914eeeca7d6aef70ae5a4fc = $(`<div id="html_c99138fcf914eeeca7d6aef70ae5a4fc" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA 3R-2</b><br>         <span style="color:#52514e">TLP</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: PAPA-TERRA<br>         Operator: 3R Petroleum<br>         Water depth: 1,185 m<br>         Start-up year: 2,014<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_7e0a36c6e29bf5ba55f12f301b946121.setContent(html_c99138fcf914eeeca7d6aef70ae5a4fc);
+            
+        
+
+        circle_marker_79038a4845eeca70f2f99849633b60e8.bindPopup(popup_7e0a36c6e29bf5ba55f12f301b946121)
+        ;
+
+        
+    
+    
+            circle_marker_79038a4845eeca70f2f99849633b60e8.bindTooltip(
+                `<div>
+                     PLATAFORMA 3R-2 - TLP
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d983b5ec7da5bd47caad64dbf80509e1 = L.circleMarker(
+                [-23.51396333, -41.06461833],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.703703703703702, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_b75e41e5e4883d400d1d7d7e38b18c18 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d8d48023f1e7e26193a08e732683d90f = $(`<div id="html_d8d48023f1e7e26193a08e732683d90f" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA 3R-3</b><br>         <span style="color:#52514e">FPSO</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: PAPA-TERRA<br>         Operator: 3R Petroleum<br>         Water depth: 1,165 m<br>         Start-up year: 2,013<br>         Oil capacity: 140,000 bbl/d<br>         Gas capacity: 1,000 thousand m3/d         </div></div>`)[0];
+                popup_b75e41e5e4883d400d1d7d7e38b18c18.setContent(html_d8d48023f1e7e26193a08e732683d90f);
+            
+        
+
+        circle_marker_d983b5ec7da5bd47caad64dbf80509e1.bindPopup(popup_b75e41e5e4883d400d1d7d7e38b18c18)
+        ;
+
+        
+    
+    
+            circle_marker_d983b5ec7da5bd47caad64dbf80509e1.bindTooltip(
+                `<div>
+                     PLATAFORMA 3R-3 - FPSO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3dba59a43fb011c89fcbf6e162d67d1a = L.circleMarker(
+                [-22.70183667, -40.67710639],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1baf7a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.357481481481481, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_12d1f42f5669eaed7c7ef35c1cb07af3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b0805f1057b16f095c86d72005d8b69b = $(`<div id="html_b0805f1057b16f095c86d72005d8b69b" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA 65</b><br>         <span style="color:#52514e">Semi-submersible</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: BONITO / ENCHOVA<br>         Operator: Trident Energy<br>         Water depth: 120 m<br>         Start-up year: 1,966<br>         Oil capacity: 33,320 bbl/d<br>         Gas capacity: 49 thousand m3/d         </div></div>`)[0];
+                popup_12d1f42f5669eaed7c7ef35c1cb07af3.setContent(html_b0805f1057b16f095c86d72005d8b69b);
+            
+        
+
+        circle_marker_3dba59a43fb011c89fcbf6e162d67d1a.bindPopup(popup_12d1f42f5669eaed7c7ef35c1cb07af3)
+        ;
+
+        
+    
+    
+            circle_marker_3dba59a43fb011c89fcbf6e162d67d1a.bindTooltip(
+                `<div>
+                     PLATAFORMA 65 - Semi-submersible
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2bdf09e85a0e10140764554404e02d1f = L.circleMarker(
+                [-4.69477028, -36.72455639],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_ddde82d7593ceaf295a1275edecaf9df = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fbb5c7541850e827fb52b30598657336 = $(`<div id="html_fbb5c7541850e827fb52b30598657336" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE ARABAIANA 1</b><br>         <span style="color:#52514e">Fixed (Caisson)</span><hr style="margin:5px 0">         Basin: Potiguar<br>         Field: ARABAIANA<br>         Operator: Petrobras<br>         Water depth: 30 m<br>         Start-up year: 2,001<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_ddde82d7593ceaf295a1275edecaf9df.setContent(html_fbb5c7541850e827fb52b30598657336);
+            
+        
+
+        circle_marker_2bdf09e85a0e10140764554404e02d1f.bindPopup(popup_ddde82d7593ceaf295a1275edecaf9df)
+        ;
+
+        
+    
+    
+            circle_marker_2bdf09e85a0e10140764554404e02d1f.bindTooltip(
+                `<div>
+                     PLATAFORMA DE ARABAIANA 1 - Fixed (Caisson)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf9fe06dc425d2a1e59b354d4ec23f9f = L.circleMarker(
+                [-22.24508639, -40.44303222],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_4d711cfc3c29a968802cdbfe43c2df10 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9dcdd0a7c76d45b09d517eeaf112f228 = $(`<div id="html_9dcdd0a7c76d45b09d517eeaf112f228" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE CARAPEBA 1</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: CARAPEBA<br>         Operator: Perenco<br>         Water depth: 86 m<br>         Start-up year: 1,988<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_4d711cfc3c29a968802cdbfe43c2df10.setContent(html_9dcdd0a7c76d45b09d517eeaf112f228);
+            
+        
+
+        circle_marker_bf9fe06dc425d2a1e59b354d4ec23f9f.bindPopup(popup_4d711cfc3c29a968802cdbfe43c2df10)
+        ;
+
+        
+    
+    
+            circle_marker_bf9fe06dc425d2a1e59b354d4ec23f9f.bindTooltip(
+                `<div>
+                     PLATAFORMA DE CARAPEBA 1 - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7c44364de5e24e92cc6c5537d467459 = L.circleMarker(
+                [-22.23357944, -40.415245],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_fce168dbf77f54e01972be8a418c63fe = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_205d353f1fbdb2471556957cf08b40cc = $(`<div id="html_205d353f1fbdb2471556957cf08b40cc" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE CARAPEBA 2</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: CARAPEBA<br>         Operator: Perenco<br>         Water depth: 87 m<br>         Start-up year: 1,988<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_fce168dbf77f54e01972be8a418c63fe.setContent(html_205d353f1fbdb2471556957cf08b40cc);
+            
+        
+
+        circle_marker_e7c44364de5e24e92cc6c5537d467459.bindPopup(popup_fce168dbf77f54e01972be8a418c63fe)
+        ;
+
+        
+    
+    
+            circle_marker_e7c44364de5e24e92cc6c5537d467459.bindTooltip(
+                `<div>
+                     PLATAFORMA DE CARAPEBA 2 - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5258a3cb746227c5ee41019bc3974545 = L.circleMarker(
+                [-22.24496611, -40.44234222],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_8baa58bb8d522855c67bc5a32f92366e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c634b529ef7c3c6843b9804f309980d3 = $(`<div id="html_c634b529ef7c3c6843b9804f309980d3" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE CARAPEBA 3</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: CARAPEBA<br>         Operator: Perenco<br>         Water depth: 86 m<br>         Start-up year: 1,994<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_8baa58bb8d522855c67bc5a32f92366e.setContent(html_c634b529ef7c3c6843b9804f309980d3);
+            
+        
+
+        circle_marker_5258a3cb746227c5ee41019bc3974545.bindPopup(popup_8baa58bb8d522855c67bc5a32f92366e)
+        ;
+
+        
+    
+    
+            circle_marker_5258a3cb746227c5ee41019bc3974545.bindTooltip(
+                `<div>
+                     PLATAFORMA DE CARAPEBA 3 - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0177f2bd20d9d4123ca99dffe6aac426 = L.circleMarker(
+                [-22.70836167, -40.693215],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.997522222222223, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_afb9ae33abb50d6ea2a60f24c3b355b2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e2624f34721d8d3b79b979d505acd185 = $(`<div id="html_e2624f34721d8d3b79b979d505acd185" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE ENCHOVA</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: BONITO / ENCHOVA / ENCHOVA OESTE<br>         Operator: Trident Energy<br>         Water depth: 116 m<br>         Start-up year: 1,983<br>         Oil capacity: 98,121 bbl/d<br>         Gas capacity: 3,895 thousand m3/d         </div></div>`)[0];
+                popup_afb9ae33abb50d6ea2a60f24c3b355b2.setContent(html_e2624f34721d8d3b79b979d505acd185);
+            
+        
+
+        circle_marker_0177f2bd20d9d4123ca99dffe6aac426.bindPopup(popup_afb9ae33abb50d6ea2a60f24c3b355b2)
+        ;
+
+        
+    
+    
+            circle_marker_0177f2bd20d9d4123ca99dffe6aac426.bindTooltip(
+                `<div>
+                     PLATAFORMA DE ENCHOVA - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8dd07b49320b6a16c9241467f4d99713 = L.circleMarker(
+                [-22.37477944, -40.417455],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.325481481481481, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_1121be5de2ac24c4b09dc22487fb8db8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cf2e944c66c638fc82cfec7c48c8ff1b = $(`<div id="html_cf2e944c66c638fc82cfec7c48c8ff1b" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE GAROUPA</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: GAROUPA<br>         Operator: Petrobras<br>         Water depth: 120 m<br>         Start-up year: 1,984<br>         Oil capacity: 57,080 bbl/d<br>         Gas capacity: 3,000 thousand m3/d         </div></div>`)[0];
+                popup_1121be5de2ac24c4b09dc22487fb8db8.setContent(html_cf2e944c66c638fc82cfec7c48c8ff1b);
+            
+        
+
+        circle_marker_8dd07b49320b6a16c9241467f4d99713.bindPopup(popup_1121be5de2ac24c4b09dc22487fb8db8)
+        ;
+
+        
+    
+    
+            circle_marker_8dd07b49320b6a16c9241467f4d99713.bindTooltip(
+                `<div>
+                     PLATAFORMA DE GAROUPA - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_260930e7f34568e63c494cb03288b4e4 = L.circleMarker(
+                [-13.48997389, -38.81231333],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_595b0d0d2a6da4f31293c2b9b2b1d07a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ed64bff79d3e0b12af9380b21e682dfe = $(`<div id="html_ed64bff79d3e0b12af9380b21e682dfe" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE MANATI</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Camamu<br>         Field: MANATI<br>         Operator: Petrobras<br>         Water depth: 37 m<br>         Start-up year: 2,007<br>         Oil capacity: not reported<br>         Gas capacity: 6 thousand m3/d         </div></div>`)[0];
+                popup_595b0d0d2a6da4f31293c2b9b2b1d07a.setContent(html_ed64bff79d3e0b12af9380b21e682dfe);
+            
+        
+
+        circle_marker_260930e7f34568e63c494cb03288b4e4.bindPopup(popup_595b0d0d2a6da4f31293c2b9b2b1d07a)
+        ;
+
+        
+    
+    
+            circle_marker_260930e7f34568e63c494cb03288b4e4.bindTooltip(
+                `<div>
+                     PLATAFORMA DE MANATI - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9118dc4415063cc609d06c13bdd46275 = L.circleMarker(
+                [-24.35316389, -44.38281361],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.7966444444444445, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_357028dd42fd0be899ca70165a962458 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3090fede965d621926b610e6e6c91d35 = $(`<div id="html_3090fede965d621926b610e6e6c91d35" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE MEXILHÃO</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Santos<br>         Field: MEXILHÃO<br>         Operator: Petrobras<br>         Water depth: 172 m<br>         Start-up year: 2,011<br>         Oil capacity: 19,554 bbl/d<br>         Gas capacity: 150,000 thousand m3/d         </div></div>`)[0];
+                popup_357028dd42fd0be899ca70165a962458.setContent(html_3090fede965d621926b610e6e6c91d35);
+            
+        
+
+        circle_marker_9118dc4415063cc609d06c13bdd46275.bindPopup(popup_357028dd42fd0be899ca70165a962458)
+        ;
+
+        
+    
+    
+            circle_marker_9118dc4415063cc609d06c13bdd46275.bindTooltip(
+                `<div>
+                     PLATAFORMA DE MEXILHÃO - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71ae614441c5d67d3e8f32f298ae5386 = L.circleMarker(
+                [-22.7980075, -40.76254444],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.582592592592593, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_7bf0e45b9d38b71d8ee7598e0e3635de = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c23d36ca35ae591913b0697d1aec7ba8 = $(`<div id="html_c23d36ca35ae591913b0697d1aec7ba8" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE PAMPO 1</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: LINGUADO / PAMPO<br>         Operator: Trident Energy<br>         Water depth: 115 m<br>         Start-up year: 1,984<br>         Oil capacity: 14,300 bbl/d<br>         Gas capacity: 144 thousand m3/d         </div></div>`)[0];
+                popup_7bf0e45b9d38b71d8ee7598e0e3635de.setContent(html_c23d36ca35ae591913b0697d1aec7ba8);
+            
+        
+
+        circle_marker_71ae614441c5d67d3e8f32f298ae5386.bindPopup(popup_7bf0e45b9d38b71d8ee7598e0e3635de)
+        ;
+
+        
+    
+    
+            circle_marker_71ae614441c5d67d3e8f32f298ae5386.bindTooltip(
+                `<div>
+                     PLATAFORMA DE PAMPO 1 - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d45882a02c0736c399a280c44b72dd9 = L.circleMarker(
+                [-22.25555306, -40.32994917],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.222222222222222, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_44249a92b1d0e2bfaaf30e37b823b96f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d448ec888d61158f8f6995805e6d215d = $(`<div id="html_d448ec888d61158f8f6995805e6d215d" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE PARGO 1A</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: PARGO<br>         Operator: Perenco<br>         Water depth: 101 m<br>         Start-up year: 1,988<br>         Oil capacity: 30,000 bbl/d<br>         Gas capacity: 170 thousand m3/d         </div></div>`)[0];
+                popup_44249a92b1d0e2bfaaf30e37b823b96f.setContent(html_d448ec888d61158f8f6995805e6d215d);
+            
+        
+
+        circle_marker_2d45882a02c0736c399a280c44b72dd9.bindPopup(popup_44249a92b1d0e2bfaaf30e37b823b96f)
+        ;
+
+        
+    
+    
+            circle_marker_2d45882a02c0736c399a280c44b72dd9.bindTooltip(
+                `<div>
+                     PLATAFORMA DE PARGO 1A - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6ae69d50326bea2cbed4b86f0fb049f = L.circleMarker(
+                [-4.70450833, -36.825635],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_76d18995fc1e6340624d9ee0c889025f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0ed73bf81bc4704f378897f403f66abc = $(`<div id="html_0ed73bf81bc4704f378897f403f66abc" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE PESCADA 1B</b><br>         <span style="color:#52514e">Fixed (Caisson)</span><hr style="margin:5px 0">         Basin: Potiguar<br>         Field: PESCADA<br>         Operator: Petrobras<br>         Water depth: 17 m<br>         Start-up year: 1,998<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_76d18995fc1e6340624d9ee0c889025f.setContent(html_0ed73bf81bc4704f378897f403f66abc);
+            
+        
+
+        circle_marker_e6ae69d50326bea2cbed4b86f0fb049f.bindPopup(popup_76d18995fc1e6340624d9ee0c889025f)
+        ;
+
+        
+    
+    
+            circle_marker_e6ae69d50326bea2cbed4b86f0fb049f.bindTooltip(
+                `<div>
+                     PLATAFORMA DE PESCADA 1B - Fixed (Caisson)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25c0b9018806221c7fc089b228ad2541 = L.circleMarker(
+                [-4.71841806, -36.83579444],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_469008f7c6626973788493d617e0254c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c5c4a1554370b5fe292dc937c2539a68 = $(`<div id="html_c5c4a1554370b5fe292dc937c2539a68" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE PESCADA 2</b><br>         <span style="color:#52514e">Fixed (Caisson)</span><hr style="margin:5px 0">         Basin: Potiguar<br>         Field: PESCADA<br>         Operator: Petrobras<br>         Water depth: 17 m<br>         Start-up year: 1,999<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_469008f7c6626973788493d617e0254c.setContent(html_c5c4a1554370b5fe292dc937c2539a68);
+            
+        
+
+        circle_marker_25c0b9018806221c7fc089b228ad2541.bindPopup(popup_469008f7c6626973788493d617e0254c)
+        ;
+
+        
+    
+    
+            circle_marker_25c0b9018806221c7fc089b228ad2541.bindTooltip(
+                `<div>
+                     PLATAFORMA DE PESCADA 2 - Fixed (Caisson)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4bf961c9f412daf1b12c519b59164897 = L.circleMarker(
+                [-22.16066028, -40.2787175],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_7b33b26150b7090f3a685dd55b6d9ded = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_045da06ec481135c63592e6da5b4ca7d = $(`<div id="html_045da06ec481135c63592e6da5b4ca7d" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE VERMELHO 1</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: VERMELHO<br>         Operator: Perenco<br>         Water depth: 80 m<br>         Start-up year: 1,989<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_7b33b26150b7090f3a685dd55b6d9ded.setContent(html_045da06ec481135c63592e6da5b4ca7d);
+            
+        
+
+        circle_marker_4bf961c9f412daf1b12c519b59164897.bindPopup(popup_7b33b26150b7090f3a685dd55b6d9ded)
+        ;
+
+        
+    
+    
+            circle_marker_4bf961c9f412daf1b12c519b59164897.bindTooltip(
+                `<div>
+                     PLATAFORMA DE VERMELHO 1 - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ccb284946f16519ce4e9d9c1f9c1096a = L.circleMarker(
+                [-22.189705, -40.30321833],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_7d1bfdad2d3c66446e15f26b64da5b3a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5f7860de6841c7fb09f48272209d6484 = $(`<div id="html_5f7860de6841c7fb09f48272209d6484" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>PLATAFORMA DE VERMELHO 3</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: VERMELHO<br>         Operator: Perenco<br>         Water depth: 82 m<br>         Start-up year: 1,989<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_7d1bfdad2d3c66446e15f26b64da5b3a.setContent(html_5f7860de6841c7fb09f48272209d6484);
+            
+        
+
+        circle_marker_ccb284946f16519ce4e9d9c1f9c1096a.bindPopup(popup_7d1bfdad2d3c66446e15f26b64da5b3a)
+        ;
+
+        
+    
+    
+            circle_marker_ccb284946f16519ce4e9d9c1f9c1096a.bindTooltip(
+                `<div>
+                     PLATAFORMA DE VERMELHO 3 - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3a716ea7920c7f7a71f9a98569d7721 = L.circleMarker(
+                [-23.08381389, -40.99542917],
+                {"bubblingMouseEvents": true, "color": "#fcfcfb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb6834", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1.4}
+            ).addTo(map_2fbab2dd076936eb8f8785c31e0dec2a);
+        
+    
+        var popup_313c4ad1d7e1b64e964b7e3421a82580 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e356b1ae13640d75160afc48d3d70c42 = $(`<div id="html_e356b1ae13640d75160afc48d3d70c42" style="width: 100.0%; height: 100.0%;"><div style="font-family: system-ui, sans-serif; font-size: 12px; min-width: 230px">         <b>POLVO A</b><br>         <span style="color:#52514e">Fixed (Jacket)</span><hr style="margin:5px 0">         Basin: Campos<br>         Field: POLVO<br>         Operator: PRIO Bravo<br>         Water depth: 105 m<br>         Start-up year: 2,007<br>         Oil capacity: not reported<br>         Gas capacity: not reported         </div></div>`)[0];
+                popup_313c4ad1d7e1b64e964b7e3421a82580.setContent(html_e356b1ae13640d75160afc48d3d70c42);
+            
+        
+
+        circle_marker_c3a716ea7920c7f7a71f9a98569d7721.bindPopup(popup_313c4ad1d7e1b64e964b7e3421a82580)
+        ;
+
+        
+    
+    
+            circle_marker_c3a716ea7920c7f7a71f9a98569d7721.bindTooltip(
+                `<div>
+                     POLVO A - Fixed (Jacket)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

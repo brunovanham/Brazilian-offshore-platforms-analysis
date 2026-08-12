@@ -1,0 +1,5 @@
+cluster,description,installations,median_depth_m,median_startup_year,median_oil_capacity_bpd,median_gas_capacity_km3d,mean_silhouette
+0,"Recent deepwater, large capacity",32,2085.0,2018.0,169000.0,6045.5,0.55
+1,Older shallow-water units,6,115.5,1984.0,31660.0,267.0,0.47
+2,Gas-weighted (single unit),1,172.0,2011.0,19554.0,150000.0,0.0
+3,Mid-generation deepwater,23,1165.0,2010.0,140000.0,3792.0,0.15
