@@ -1,9 +1,10 @@
 """Instagram cards (1080x1350) built from the processed dataset.
 
 The numbers on the cards come from the same processed file the notebooks read,
-so a card can never drift away from the analysis behind it.  Text is in
-Portuguese because that is the audience for the post; the study itself stays in
-English.
+so a card can never drift away from the analysis behind it.  Every card is
+produced in two languages: Portuguese for a Brazilian audience and English to
+match the study itself.  All wording lives in `TEXT`, so a card is never
+translated by editing plotting code.
 
 Run from the repository root:
 
@@ -27,13 +28,103 @@ SOCIAL_DIR = ROOT / "outputs" / "social"
 CARD_SIZE = (6.75, 8.4375)
 CARD_DPI = 160
 
-HANDLE = "Bruno van Ham Colchete  ·  dados abertos da ANP"
+LANGUAGES = ("pt", "en")
 
-PLATFORM_LABELS_PT = {
-    "FPSO": "FPSO",
-    "Fixed": "Fixa",
-    "Semi-submersible": "Semissubmersível",
-    "TLP": "TLP",
+TEXT = {
+    "pt": {
+        "dir": "pt",
+        "handle": "Bruno van Ham Colchete  ·  dados abertos da ANP",
+        "thousands": ".",
+        "platform_labels": {
+            "FPSO": "FPSO",
+            "Fixed": "Fixa",
+            "Semi-submersible": "Semissubmersível",
+            "TLP": "TLP",
+        },
+        "card1": {
+            "file": "ig_01_profundidade_por_ano",
+            "title": "Para onde foi\no offshore brasileiro",
+            "subtitle": "79 plataformas em operação, pelo ano em que entraram\nem operação e pela lâmina d'água em que estão.",
+            "xlabel": "Ano de entrada em operação",
+            "ylabel": "Lâmina d'água (m)",
+            "note": "Cada ponto é uma instalação. O eixo vertical está invertido:\nquanto mais baixo o ponto, mais fundo a plataforma opera.",
+        },
+        "card2": {
+            "file": "ig_02_mediana_por_coorte",
+            "title": "De 120 m para\ncerca de 2.000 m",
+            "subtitle": "Mediana da lâmina d'água das unidades que entraram\nem operação em cada janela de cinco anos.",
+            "xlabel": "Coorte de entrada em operação",
+            "ylabel": "Lâmina d'água mediana (m)",
+            "note": "A mudança tem cara de degrau, não de rampa: até o fim\ndos anos 1990 quase tudo operava abaixo de 300 m.",
+        },
+        "card3": {
+            "file": "ig_03_o_que_nao_confirmou",
+            "title": "Três coisas que os dados\nnão confirmaram",
+            "subtitle": "Achados que contrariam o que eu esperava encontrar.",
+            "note": "Cada afirmação sai de um notebook do repositório, com a tabela\nque a sustenta salva em outputs/tables.",
+            "items": [
+                (
+                    "Santos produz mais que Campos?",
+                    "Santos é mais funda (2.070 m contra 670 m) e mais nova,\ncom diferença clara. Já a vantagem em capacidade de óleo\nnão é estatisticamente significativa (p = 0,14).",
+                ),
+                (
+                    "Mais fundo significa maior capacidade?",
+                    "Só até certo ponto. A relação existe, mas achata acima de\n1.500 m: uma reta explica 32% da variação. As unidades\nmais profundas não são as maiores.",
+                ),
+                (
+                    "Plataformas formam grupos naturais?",
+                    "Não de forma limpa. O K-Means encontrou um gradiente, e\num dos “grupos” é uma única plataforma de gás.",
+                ),
+            ],
+        },
+    },
+    "en": {
+        "dir": "en",
+        "handle": "Bruno van Ham Colchete  ·  ANP open data",
+        "thousands": ",",
+        "platform_labels": {
+            "FPSO": "FPSO",
+            "Fixed": "Fixed",
+            "Semi-submersible": "Semi-submersible",
+            "TLP": "TLP",
+        },
+        "card1": {
+            "file": "ig_01_depth_by_startup_year",
+            "title": "Where Brazil's\noffshore fleet went",
+            "subtitle": "79 operating platforms, by the year they started up\nand the water depth they work in.",
+            "xlabel": "Start-up year",
+            "ylabel": "Water depth (m)",
+            "note": "Each point is one installation. The vertical axis is inverted:\nthe lower the point, the deeper the platform operates.",
+        },
+        "card2": {
+            "file": "ig_02_median_depth_by_cohort",
+            "title": "From 120 m to\naround 2,000 m",
+            "subtitle": "Median water depth of the units that entered operation\nin each five-year window.",
+            "xlabel": "Start-up cohort",
+            "ylabel": "Median water depth (m)",
+            "note": "The shape is a step rather than a slope: until the late 1990s\nalmost everything operated below 300 m.",
+        },
+        "card3": {
+            "file": "ig_03_what_did_not_hold",
+            "title": "Three things the data\ndid not confirm",
+            "subtitle": "Results that went against what I expected to find.",
+            "note": "Every statement comes from a notebook in the repository, with the\ntable behind it saved in outputs/tables.",
+            "items": [
+                (
+                    "Does Santos out-produce Campos?",
+                    "Santos is deeper (2,070 m against 670 m) and newer, both\nclearly so. Its oil capacity advantage, though, is not\nstatistically significant (p = 0.14).",
+                ),
+                (
+                    "Does deeper mean higher capacity?",
+                    "Only up to a point. The relationship exists but flattens\nabove 1,500 m: a straight line explains 32% of the variation.\nThe deepest units are not the largest.",
+                ),
+                (
+                    "Do platforms form natural groups?",
+                    "Not cleanly. K-Means found a gradient, and one of the\n“clusters” is a single gas platform.",
+                ),
+            ],
+        },
+    },
 }
 
 
@@ -57,15 +148,16 @@ def _headline(fig, title: str, subtitle: str, size: float = 26) -> None:
              va="top", linespacing=1.5)
 
 
-def _footer(fig, note: str, index: str) -> None:
+def _footer(fig, lang: dict, note: str, index: str) -> None:
     fig.text(0.085, 0.078, note, fontsize=10.5, color=viz.TEXT_MUTED, va="bottom", linespacing=1.6)
-    fig.text(0.085, 0.032, HANDLE, fontsize=10.5, color=viz.TEXT_MUTED, va="bottom")
+    fig.text(0.085, 0.032, lang["handle"], fontsize=10.5, color=viz.TEXT_MUTED, va="bottom")
     fig.text(0.915, 0.032, index, fontsize=10.5, color=viz.TEXT_MUTED, va="bottom", ha="right")
 
 
-def _save(fig, name: str) -> Path:
-    SOCIAL_DIR.mkdir(parents=True, exist_ok=True)
-    path = SOCIAL_DIR / f"{name}.png"
+def _save(fig, lang: dict, name: str) -> Path:
+    directory = SOCIAL_DIR / lang["dir"]
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"{name}.png"
     # savefig.bbox is forced back to "standard" in main(): the project style sets
     # "tight", which crops the card and breaks the 4:5 frame Instagram expects.
     fig.savefig(path, dpi=CARD_DPI, facecolor=viz.SURFACE)
@@ -73,18 +165,14 @@ def _save(fig, name: str) -> Path:
     return path
 
 
-def card_depth_vs_year(df: pd.DataFrame) -> Path:
+def card_depth_vs_year(df: pd.DataFrame, lang: dict) -> Path:
     """Card 1 — the whole study in one scatter: newer units, deeper water."""
+    copy = lang["card1"]
     fig = _card()
-    _headline(
-        fig,
-        "Para onde foi\no offshore brasileiro",
-        "79 plataformas em operação, pelo ano em que entraram\nem operação e pela lâmina d'água em que estão.",
-    )
+    _headline(fig, copy["title"], copy["subtitle"])
     ax = fig.add_axes((0.155, 0.215, 0.77, 0.505))
 
-    plot = df.dropna(subset=["water_depth_m", "startup_year"]).copy()
-    plot["grupo"] = plot["platform_group"].map(PLATFORM_LABELS_PT).fillna(plot["platform_group"])
+    plot = df.dropna(subset=["water_depth_m", "startup_year"])
     for name, chunk in plot.groupby("platform_group"):
         ax.scatter(
             chunk["startup_year"],
@@ -95,32 +183,25 @@ def card_depth_vs_year(df: pd.DataFrame) -> Path:
             alpha=0.88,
             linewidths=1.6,
             edgecolors=viz.SURFACE,
-            label=PLATFORM_LABELS_PT.get(name, name),
+            label=lang["platform_labels"].get(name, name),
             zorder=3,
         )
     ax.set_axisbelow(True)
-    ax.set_xlabel("Ano de entrada em operação", fontsize=12)
-    ax.set_ylabel("Lâmina d'água (m)", fontsize=12)
+    ax.set_xlabel(copy["xlabel"], fontsize=12)
+    ax.set_ylabel(copy["ylabel"], fontsize=12)
     ax.tick_params(labelsize=11)
     ax.legend(loc="upper left", fontsize=11.5, handletextpad=0.4, borderaxespad=0.8)
-    ax.invert_yaxis()  # profundidade cresce para baixo, como no mar
+    ax.invert_yaxis()  # depth grows downwards, the way it does at sea
 
-    _footer(
-        fig,
-        "Cada ponto é uma instalação. O eixo vertical está invertido:\nquanto mais baixo o ponto, mais fundo a plataforma opera.",
-        "1 / 3",
-    )
-    return _save(fig, "ig_01_profundidade_por_ano")
+    _footer(fig, lang, copy["note"], "1 / 3")
+    return _save(fig, lang, copy["file"])
 
 
-def card_cohorts(df: pd.DataFrame) -> Path:
+def card_cohorts(df: pd.DataFrame, lang: dict) -> Path:
     """Card 2 — the same shift as a median per five-year cohort."""
+    copy = lang["card2"]
     fig = _card()
-    _headline(
-        fig,
-        "De 120 m para\ncerca de 2.000 m",
-        "Mediana da lâmina d'água das unidades que entraram\nem operação em cada janela de cinco anos.",
-    )
+    _headline(fig, copy["title"], copy["subtitle"])
     ax = fig.add_axes((0.155, 0.215, 0.77, 0.505))
 
     plot = df.dropna(subset=["water_depth_m", "startup_year"]).copy()
@@ -134,7 +215,7 @@ def card_cohorts(df: pd.DataFrame) -> Path:
     for cohort in (medians.index.min(), 2000, medians.index.max()):
         value = medians.loc[cohort]
         ax.annotate(
-            f"{value:,.0f} m".replace(",", "."),
+            f"{value:,.0f} m".replace(",", lang["thousands"]),
             (cohort, value),
             textcoords="offset points",
             xytext=(0, 14),
@@ -142,47 +223,24 @@ def card_cohorts(df: pd.DataFrame) -> Path:
             fontsize=12,
             color=viz.TEXT_SECONDARY,
         )
-    ax.set_xlabel("Coorte de entrada em operação", fontsize=12)
-    ax.set_ylabel("Lâmina d'água mediana (m)", fontsize=12)
+    ax.set_xlabel(copy["xlabel"], fontsize=12)
+    ax.set_ylabel(copy["ylabel"], fontsize=12)
     ax.tick_params(labelsize=11)
     ax.set_ylim(-150, medians.max() * 1.22)
     ax.set_xlim(medians.index.min() - 7, medians.index.max() + 7)
 
-    _footer(
-        fig,
-        "A mudança tem cara de degrau, não de rampa: até o fim\ndos anos 1990 quase tudo operava abaixo de 300 m.",
-        "2 / 3",
-    )
-    return _save(fig, "ig_02_mediana_por_coorte")
+    _footer(fig, lang, copy["note"], "2 / 3")
+    return _save(fig, lang, copy["file"])
 
 
-def card_not_confirmed() -> Path:
+def card_not_confirmed(lang: dict) -> Path:
     """Card 3 — the results that did not come out the way one would expect."""
+    copy = lang["card3"]
     fig = _card()
-    _headline(
-        fig,
-        "Três coisas que os dados\nnão confirmaram",
-        "Achados que contrariam o que eu esperava encontrar.",
-        size=24,
-    )
-
-    items = [
-        (
-            "Santos produz mais que Campos?",
-            "Santos é mais funda (2.070 m contra 670 m) e mais nova,\ncom diferença clara. Já a vantagem em capacidade de óleo\nnão é estatisticamente significativa (p = 0,14).",
-        ),
-        (
-            "Mais fundo significa maior capacidade?",
-            "Só até certo ponto. A relação existe, mas achata acima de\n1.500 m: uma reta explica 32% da variação. As unidades\nmais profundas não são as maiores.",
-        ),
-        (
-            "Plataformas formam grupos naturais?",
-            "Não de forma limpa. O K-Means encontrou um gradiente, e\num dos “grupos” é uma única plataforma de gás.",
-        ),
-    ]
+    _headline(fig, copy["title"], copy["subtitle"], size=24)
 
     y = 0.735
-    for i, (question, answer) in enumerate(items):
+    for i, (question, answer) in enumerate(copy["items"]):
         fig.lines.append(
             plt.Line2D(
                 [0.085, 0.085], [y - 0.115, y + 0.012],
@@ -196,20 +254,18 @@ def card_not_confirmed() -> Path:
         fig.text(0.125, y - 0.037, answer, fontsize=12.5, color=viz.TEXT_SECONDARY, va="top", linespacing=1.6)
         y -= 0.205
 
-    _footer(
-        fig,
-        "Cada afirmação sai de um notebook do repositório, com a tabela\nque a sustenta salva em outputs/tables.",
-        "3 / 3",
-    )
-    return _save(fig, "ig_03_o_que_nao_confirmou")
+    _footer(fig, lang, copy["note"], "3 / 3")
+    return _save(fig, lang, copy["file"])
 
 
 def main() -> None:
     viz.set_style()
     plt.rcParams["savefig.bbox"] = "standard"
     df = pd.read_csv(DATA)
-    for path in (card_depth_vs_year(df), card_cohorts(df), card_not_confirmed()):
-        print(path.relative_to(ROOT))
+    for code in LANGUAGES:
+        lang = TEXT[code]
+        for path in (card_depth_vs_year(df, lang), card_cohorts(df, lang), card_not_confirmed(lang)):
+            print(path.relative_to(ROOT))
 
 
 if __name__ == "__main__":

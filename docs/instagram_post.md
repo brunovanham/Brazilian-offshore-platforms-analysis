@@ -1,9 +1,10 @@
 # Post do Instagram — carrossel de 3 imagens
 
 Material pronto para publicar o estudo sem parecer anúncio. As imagens estão em
-`outputs/social/`, em 1080x1350 (4:5, o formato que o Instagram mostra maior no feed),
-e são geradas por `src/social_cards.py` a partir do mesmo arquivo processado que os
-notebooks leem — se a análise mudar, basta rodar o script de novo.
+`outputs/social/pt/` (e as mesmas em inglês em `outputs/social/en/`), em 1080x1350
+(4:5, o formato que o Instagram mostra maior no feed), e são geradas por
+`src/social_cards.py` a partir do mesmo arquivo processado que os notebooks leem — se a
+análise mudar, basta rodar o script de novo. Um comando gera os dois idiomas.
 
 ```bash
 python src/social_cards.py
@@ -11,11 +12,14 @@ python src/social_cards.py
 
 ## Ordem do carrossel
 
-| Slide | Arquivo | O que faz |
-|---|---|---|
-| 1 | `outputs/social/ig_01_profundidade_por_ano.png` | A imagem de capa: cada plataforma pelo ano de entrada e pela profundidade. |
-| 2 | `outputs/social/ig_02_mediana_por_coorte.png` | O mesmo movimento resumido: de 120 m para cerca de 2.000 m. |
-| 3 | `outputs/social/ig_03_o_que_nao_confirmou.png` | O que não se confirmou. É o slide que tira o tom de vitrine do post. |
+| Slide | Arquivo (pt) | Arquivo (en) | O que faz |
+|---|---|---|---|
+| 1 | `pt/ig_01_profundidade_por_ano.png` | `en/ig_01_depth_by_startup_year.png` | A imagem de capa: cada plataforma pelo ano de entrada e pela profundidade. |
+| 2 | `pt/ig_02_mediana_por_coorte.png` | `en/ig_02_median_depth_by_cohort.png` | O mesmo movimento resumido: de 120 m para cerca de 2.000 m. |
+| 3 | `pt/ig_03_o_que_nao_confirmou.png` | `en/ig_03_what_did_not_hold.png` | O que não se confirmou. É o slide que tira o tom de vitrine do post. |
+
+Os dois conjuntos são idênticos em dados e layout; muda o idioma dos títulos, dos eixos e
+do rodapé, e o separador de milhar (2.000 m em português, 2,000 m em inglês).
 
 O slide 3 é o que faz o post soar humilde de verdade: mostrar o que não deu certo é mais
 convincente do que qualquer frase dizendo que você é humilde.

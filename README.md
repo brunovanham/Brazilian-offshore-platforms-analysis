@@ -128,7 +128,7 @@ transformation happens in `01_data_cleaning.ipynb` and writes to
 ├── outputs/
 │   ├── figures/
 │   ├── maps/
-│   ├── social/
+│   ├── social/           # 4:5 cards, pt/ and en/
 │   └── tables/
 │
 └── docs/
