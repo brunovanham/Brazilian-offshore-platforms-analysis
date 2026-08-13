@@ -122,15 +122,18 @@ transformation happens in `01_data_cleaning.ipynb` and writes to
 │   ├── data_processing.py
 │   ├── visualization.py
 │   ├── statistics.py
-│   └── indices.py
+│   ├── indices.py
+│   └── social_cards.py    # 4:5 cards for social posts, built from the processed data
 │
 ├── outputs/
 │   ├── figures/
 │   ├── maps/
+│   ├── social/
 │   └── tables/
 │
 └── docs/
-    └── methodology.md
+    ├── methodology.md
+    └── instagram_post.md  # caption drafts for the social cards
 ```
 
 ## 1. Data cleaning
