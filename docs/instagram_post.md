@@ -24,6 +24,53 @@ do rodapé, e o separador de milhar (2.000 m em português, 2,000 m em inglês).
 O slide 3 é o que faz o post soar humilde de verdade: mostrar o que não deu certo é mais
 convincente do que qualquer frase dizendo que você é humilde.
 
+## Legenda em primeira pessoa (relato da semana)
+
+A versão mais pessoal, contando o processo em vez do resultado. É a que soa menos como
+divulgação, porque começa pela parte chata.
+
+> Desde segunda eu venho tentando achar uma aplicação de verdade para os dados abertos da
+> ANP. Baixei o arquivo das plataformas offshore em operação achando que sairia alguma
+> coisa rápida e passei um bom tempo só arrumando o básico: nome de coluna entre colchetes,
+> vírgula no lugar do ponto nas coordenadas, uma unidade com lâmina d'água zero.
+>
+> Quando deu para plotar, apareceu a coisa que me prendeu o resto da semana. A profundidade
+> em que as plataformas entram em operação não subiu numa rampa, subiu num degrau. Até o fim
+> dos anos 1990 quase tudo operava abaixo de 300 m; depois de 2015 a mediana está perto de
+> 2.000 m. São 79 instalações, de 1966 a 2026.
+>
+> Aí tentei confirmar duas ou três coisas que eu achava óbvias e não consegui. Achava que
+> Santos teria capacidade de óleo claramente maior que Campos: é mais funda e mais nova,
+> sim, mas na capacidade a diferença não passou no teste. Achava também que as plataformas
+> se separariam em grupos bem definidos, e o que apareceu foi um gradiente.
+>
+> Não é conclusão sobre o setor, é o que este arquivo mostra. Se você trabalha com isso e
+> vir algo que não fecha, me fala — é justamente o tipo de comentário que eu quero.
+>
+> Dados abertos da ANP. Notebooks, tabelas e um dashboard interativo no link da bio.
+
+### O mesmo relato em inglês
+
+> I have spent this week trying to find a real use for the ANP open data. I pulled the file
+> of offshore platforms in operation expecting something quick, and spent a good while just
+> fixing the basics: column names in brackets, commas where the decimal points should be,
+> one unit with a water depth of zero.
+>
+> Once it was plottable, one thing held my attention for the rest of the week. The depth at
+> which platforms enter operation did not rise as a slope, it rose as a step. Until the late
+> 1990s almost everything operated below 300 m; after 2015 the median sits close to 2,000 m.
+> 79 installations, 1966 to 2026.
+>
+> Then I tried to confirm two or three things I assumed were obvious and could not. I
+> expected Santos to have a clearly higher oil capacity than Campos: it is deeper and newer,
+> yes, but on capacity the difference did not survive the test. I also expected platforms to
+> fall into well-defined groups, and what came out was a gradient.
+>
+> This is not a conclusion about the industry, it is what this one file shows. If you work
+> with this and something looks off, tell me — that is exactly the comment I am after.
+>
+> ANP open data. Notebooks, tables and an interactive dashboard in the bio link.
+
 ## Legenda principal
 
 > Passei um tempo com os dados abertos das plataformas offshore em operação no Brasil — 79
